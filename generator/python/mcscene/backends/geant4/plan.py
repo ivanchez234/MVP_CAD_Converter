@@ -242,12 +242,12 @@ class Geant4Planner:
         if diags.has_errors or world is None:
             return PlanResult(None, rows, list(diags))
         probes = ProbePass().run(self.scene, diags)
-        voids = ProbePass().voids(self.scene)
         if diags.has_errors:
             return PlanResult(None, rows, list(diags))
 
         materials = self._materials(mats)
         grids, world = self._grids(world, diags)
+        voids = ProbePass().voids(self.scene, world.half_size)
         plan = G4Plan(
             scene_name=scene_name(self.source),
             namespace=Geant4Naming.cpp_namespace(scene_name(self.source)),

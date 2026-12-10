@@ -69,8 +69,8 @@ class ProbePass(Pass):
                            "вырезы): стенд проверит у него только объём", body_id=b.id)
         return out
 
-    def voids(self, scene) -> dict[str, tuple[Void, ...]]:
-        """У булевых тел — вырезанные места и кто в них должен найтись (только однозначные точки)."""
+    def voids(self, scene, world_half_size: Vec3) -> dict[str, tuple[Void, ...]]:
+        """У булевых тел — вырезанные места внутри мира и кто в них должен найтись."""
         locator = Locator(scene)
         to_world = scene.world_transforms()
         out: dict[str, tuple[Void, ...]] = {}
@@ -81,7 +81,10 @@ class ProbePass(Pass):
             for p in b.shape.probe_points():
                 if b.shape.contains(p, -self.MARGIN):       # в результате или у его поверхности
                     continue
-                ok, who = locator.occupant(to_world[b.id].apply(p), self.MARGIN)
+                world_point = to_world[b.id].apply(p)
+                if any(abs(x) > half - self.MARGIN for x, half in zip(world_point, world_half_size)):
+                    continue
+                ok, who = locator.occupant(world_point, self.MARGIN)
                 if ok and who != b.id and all(max(abs(p[i] - v.point[i]) for i in range(3)) > 1e-9
                                              for v in found):
                     found.append(Void(tuple(p), who))       # type: ignore[arg-type]

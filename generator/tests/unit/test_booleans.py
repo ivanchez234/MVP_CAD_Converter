@@ -147,6 +147,32 @@ def test_wall_hole_expects_pipe_and_air():
     assert {v.volume for v in wall.voids} == {"pipe", "world"}
 
 
+@pytest.mark.parametrize("height, with_grid, keep_tip", [
+    (750, False, False),     # x = 400, за стенкой мира x = 385
+    (712.5, False, False),   # x = 385, на стенке
+    (712.49, False, False),  # x = 384.996, ближе 0.01 мм к стенке
+    (750, True, True),       # сетка расширяет мир, и x = 400 теперь внутри
+])
+def test_void_probes_respect_final_world(height, with_grid, keep_tip):
+    d = doc(WALL)
+    wall = d["bodies"][0]
+    d["bodies"] = [wall]
+    wall["transform"]["translation"] = [100, 0, 0]
+    del wall["verification"]["bbox"]  # пересчитать габарит с учётом сдвига стены
+    wall["shape"]["right"]["height"] = height
+    if with_grid:
+        grid = {"name": "hall", "step_mm": [1000, 100, 100], "quantities": ["dose"]}
+        d["extensions"] = {"JINR_scoring": {"grids": [grid]}}
+        d["extensions_used"] = ["JINR_scoring"]
+
+    p = Geant4Planner(Scene.from_dict(d), WALL).build().plan
+    air = {v.point for v in p.bodies[0].voids if v.volume == "world"}
+    assert (100, 400, -200) in air                       # центр отверстия
+    offset = round(0.4 * height, 9)
+    assert (round(100 - offset, 9), 400, -200) in air    # другой конец внутри мира
+    assert ((round(100 + offset, 9), 400, -200) in air) == keep_tip
+
+
 @pytest.mark.parametrize("path", [WALL, BOOLS], ids=lambda p: p.name)
 def test_voids_are_outside_and_occupant_is_right(path):
     d = doc(path)
