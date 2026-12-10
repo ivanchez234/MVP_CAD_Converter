@@ -1,0 +1,51 @@
+{
+  "format": "jinr-mc-scene",
+  "format_version": "0.1",
+  "source": {"tool": "hand-written", "document": "tests/scenes/boolean_wall.json"},
+  "units": {"length": "mm", "angle": "deg", "density": "g/cm3"},
+  "world": {"material": "air", "margin_percent": 10},
+  "materials": [
+    {"id": "air", "name": "Воздух", "nist": "G4_AIR"},
+    {"id": "concrete", "name": "Бетон", "nist": "G4_CONCRETE"},
+    {"id": "iron", "name": "Железо", "nist": "G4_Fe"}
+  ],
+  "bodies": [
+    {
+      "id": "wall",
+      "name": "Бетонная стена 500×3000×2000 с отверстием R100 вдоль x (не по центру)",
+      "parent": null,
+      "material": "concrete",
+      "transform": {"translation": [0, 0, 0], "rotation": {"convention": "identity"}},
+      "shape": {
+        "type": "boolean", "op": "subtract",
+        "left": {"type": "box", "size": [500, 3000, 2000]},
+        "right": {
+          "type": "cylinder", "radius": 100, "height": 600,
+          "transform": {
+            "translation": [0, 400, -200],
+            "rotation": {"convention": "matrix_active", "matrix": [[0, 0, 1], [0, 1, 0], [-1, 0, 0]]}
+          }
+        }
+      },
+      "verification": {
+        "cad_volume": 2984292036.732051,
+        "bbox": [[-250.0, -1500.0, -1000.0], [250.0, 1500.0, 1000.0]]
+      }
+    },
+    {
+      "id": "pipe",
+      "name": "Железная труба R40 сквозь отверстие",
+      "parent": null,
+      "material": "iron",
+      "transform": {
+        "translation": [0, 400, -200],
+        "rotation": {"convention": "euler_xyz_extrinsic_deg", "angles": [0, 90, 0]}
+      },
+      "shape": {"type": "cylinder", "radius": 40, "height": 2000},
+      "verification": {
+        "cad_volume": 10053096.49148734,
+        "bbox": [[-1000.0, 360.0, -240.0], [1000.0, 440.0, -160.0]]
+      }
+    }
+  ]
+}

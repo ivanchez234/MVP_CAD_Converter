@@ -1,0 +1,109 @@
+{
+  "generator": {
+    "name": "mcscene",
+    "version": "0.1.0"
+  },
+  "target": "geant4",
+  "namespace": "scene_13_recognizer_detectors",
+  "flags": {
+    "unsafe_skip_checks": false
+  },
+  "input": {
+    "file": "scene.json",
+    "sha256": "24fe4f8c37107f605a66fb12514c93b676e97cedf0ce3bb0a12c3374c3f1cadc",
+    "format_version": "0.1"
+  },
+  "world": {
+    "material": "world_air",
+    "half_size_mm": [
+      54.2404555,
+      111.1,
+      28.6
+    ],
+    "margin_percent": 10.0
+  },
+  "materials": [
+    {
+      "id": "world_air",
+      "geant4": "G4_AIR"
+    },
+    {
+      "id": "mat___________",
+      "geant4": "mat___________"
+    },
+    {
+      "id": "mat_G4_WATER",
+      "geant4": "G4_WATER"
+    }
+  ],
+  "detectors": [
+    {
+      "name": "R50",
+      "body": "Sphere",
+      "volume": "Sphere",
+      "counters": [
+        "edep_gamma",
+        "edep_neutron",
+        "dose_gamma",
+        "dose_neutron",
+        "spectrum_gamma",
+        "spectrum_neutron"
+      ],
+      "spectrum": {
+        "min_MeV": 1e-09,
+        "max_MeV": 1000.0,
+        "bins": 60,
+        "scale": "log"
+      }
+    },
+    {
+      "name": "R30",
+      "body": "Sphere001",
+      "volume": "Sphere001",
+      "counters": [
+        "dose_all"
+      ]
+    }
+  ],
+  "bodies": [
+    {
+      "id": "Body",
+      "volume": "Body",
+      "mother": "world",
+      "material": "mat___________",
+      "cad_volume_mm3": 74229.80473008867,
+      "probes": 8,
+      "voids": 8
+    },
+    {
+      "id": "Sphere",
+      "volume": "Sphere",
+      "mother": "world",
+      "material": "world_air",
+      "cad_volume_mm3": 5575.279762570684,
+      "probes": 7
+    },
+    {
+      "id": "Sphere001",
+      "volume": "Sphere001",
+      "mother": "world",
+      "material": "mat_G4_WATER",
+      "cad_volume_mm3": 5575.279762570684,
+      "probes": 7
+    }
+  ],
+  "diagnostics": [
+    {
+      "level": "INFO",
+      "code": "I202",
+      "where": "materials/world_air",
+      "message": "только NIST-имя: для Geant4 хватит, для FLUKA/MCNP генератор возьмёт состав из базы NIST"
+    },
+    {
+      "level": "INFO",
+      "code": "I202",
+      "where": "materials/mat_G4_WATER",
+      "message": "только NIST-имя: для Geant4 хватит, для FLUKA/MCNP генератор возьмёт состав из базы NIST"
+    }
+  ]
+}

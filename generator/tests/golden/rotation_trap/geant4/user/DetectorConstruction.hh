@@ -1,0 +1,50 @@
+// Этот файл mcscene создал один раз, и дальше он ваш: генератор его не
+// перезаписывает, даже с --force. Здесь удобно дописывать то, чего нет в
+// scene.json: цвета, свои объёмы, свои детекторы.
+//
+// Детекторы из scene.json (свойство тела во FreeCAD) подключаются сами —
+// generated/GeneratedScoring.hh, результаты в detectors.csv. Здесь — только добавки.
+#pragma once
+
+#include "GeneratedDetectorConstruction.hh"
+
+// Пример: свой детектор, в котором Geant4 считает дозу (в detectors.csv он не попадёт —
+// для чисел нужен свой RunAction, как в примере B3a; проще задать детектор в scene.json).
+// Чтобы включить, поставьте 1 вместо 0 в строке #define ниже и пересоберите.
+#ifndef MCSCENE_EXAMPLE_DETECTOR
+#define MCSCENE_EXAMPLE_DETECTOR 0
+#endif
+
+#if MCSCENE_EXAMPLE_DETECTOR
+#include "G4MultiFunctionalDetector.hh"
+#include "G4PSDoseDeposit.hh"
+#include "G4SDManager.hh"
+#endif
+
+namespace rotation_trap {   // как в generated/: классы сцены — в пространстве имён сцены
+
+class DetectorConstruction : public GeneratedDetectorConstruction {
+ protected:
+#if MCSCENE_EXAMPLE_DETECTOR
+  // Вызывается после детекторов сцены (в многопоточном режиме — в каждом рабочем потоке).
+  // Если у тела уже есть детектор из scene.json, Geant4 подключит оба.
+  void ConfigureSD() override {
+    // Тело "M" — «Ловушка: свинцовый маркер 10×10×10 в B, без поворота»; материал: Свинец, G4_Pb
+    // становится детектором: G4PSDoseDeposit суммирует дозу (энерговыделение / масса) за событие.
+    auto* detector = new G4MultiFunctionalDetector("dose_M");
+    G4SDManager::GetSDMpointer()->AddNewDetector(detector);
+    detector->RegisterPrimitive(new G4PSDoseDeposit("dose"));
+    SetSensitiveDetector(LV("M"), detector);
+  }
+#endif
+
+  // Вызывается сразу после того, как построены материалы сцены:
+  // можно поменять свойства материалов или добавить свои через fReg.AddMaterial.
+  void ConfigureMaterials() override {}
+
+  // Вызывается, когда вся геометрия сцены построена. Объёмы сцены доступны
+  // по id из scene.json: LV("Body"), материалы — Mat("iron").
+  void PostConstruct(G4LogicalVolume* /*world*/) override {}
+};
+
+}  // namespace rotation_trap

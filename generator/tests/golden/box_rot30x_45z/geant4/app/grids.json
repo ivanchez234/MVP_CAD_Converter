@@ -1,0 +1,6 @@
+{
+ "generator": "mcscene 0.1.0",
+ "scene": "box_rot30x_45z.json",
+ "order": "x*ny*nz + y*nz + z",
+ "grids": []
+}

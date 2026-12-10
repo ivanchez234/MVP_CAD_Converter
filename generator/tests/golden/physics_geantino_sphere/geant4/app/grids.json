@@ -1,0 +1,77 @@
+{
+ "generator": "mcscene 0.1.0",
+ "scene": "scene.json",
+ "order": "x*ny*nz + y*nz + z",
+ "grids": [
+  {
+   "name": "hall",
+   "raw_file": "hall.raw.csv",
+   "center_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "step_mm": [
+    120.0,
+    100.0,
+    100.0
+   ],
+   "n": [
+    6,
+    5,
+    5
+   ],
+   "half_mm": [
+    360.0,
+    250.0,
+    250.0
+   ],
+   "quantities": [
+    {
+     "primitive": "spectrum_all_0",
+     "quantity": "spectrum",
+     "particle": "all",
+     "unit": "1/cm2",
+     "bin": 0,
+     "e_low_MeV": 0.1,
+     "e_high_MeV": 0.31622776601683794
+    },
+    {
+     "primitive": "spectrum_all_1",
+     "quantity": "spectrum",
+     "particle": "all",
+     "unit": "1/cm2",
+     "bin": 1,
+     "e_low_MeV": 0.31622776601683794,
+     "e_high_MeV": 1.0
+    },
+    {
+     "primitive": "spectrum_all_2",
+     "quantity": "spectrum",
+     "particle": "all",
+     "unit": "1/cm2",
+     "bin": 2,
+     "e_low_MeV": 1.0,
+     "e_high_MeV": 3.1622776601683795
+    },
+    {
+     "primitive": "spectrum_all_3",
+     "quantity": "spectrum",
+     "particle": "all",
+     "unit": "1/cm2",
+     "bin": 3,
+     "e_low_MeV": 3.1622776601683795,
+     "e_high_MeV": 10.0
+    },
+    {
+     "primitive": "edose_all",
+     "quantity": "effective_dose",
+     "particle": "all",
+     "unit": "pSv",
+     "standard": "ICRP-116",
+     "geometry": "AP"
+    }
+   ]
+  }
+ ]
+}

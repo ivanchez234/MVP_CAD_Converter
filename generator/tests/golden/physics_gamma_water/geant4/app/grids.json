@@ -1,0 +1,39 @@
+{
+ "generator": "mcscene 0.1.0",
+ "scene": "scene.json",
+ "order": "x*ny*nz + y*nz + z",
+ "grids": [
+  {
+   "name": "hall",
+   "raw_file": "hall.raw.csv",
+   "center_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "step_mm": [
+    100.0,
+    100.0,
+    100.0
+   ],
+   "n": [
+    7,
+    5,
+    5
+   ],
+   "half_mm": [
+    350.0,
+    250.0,
+    250.0
+   ],
+   "quantities": [
+    {
+     "primitive": "edep_all",
+     "quantity": "energy_deposit",
+     "particle": "all",
+     "unit": "MeV"
+    }
+   ]
+  }
+ ]
+}

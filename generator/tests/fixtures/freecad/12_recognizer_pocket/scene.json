@@ -1,0 +1,209 @@
+{
+  "bodies": [
+    {
+      "id": "Body",
+      "material": "mat_G4_Fe",
+      "name": "Безымянный::Body",
+      "parent": null,
+      "shape": {
+        "left": {
+          "size": [
+            88.954628,
+            43.195263,
+            26.0
+          ],
+          "transform": {
+            "rotation": {
+              "convention": "matrix_active",
+              "matrix": [
+                [
+                  1.0,
+                  -0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  -0.0,
+                  0.0,
+                  1.0
+                ]
+              ]
+            },
+            "translation": [
+              4.832191000000002,
+              -2.761293499999999,
+              13.0
+            ]
+          },
+          "type": "box"
+        },
+        "op": "subtract",
+        "right": {
+          "height": 26.0,
+          "radius": 17.728719,
+          "transform": {
+            "rotation": {
+              "convention": "matrix_active",
+              "matrix": [
+                [
+                  1.0,
+                  -0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  -0.0,
+                  0.0,
+                  1.0
+                ]
+              ]
+            },
+            "translation": [
+              -0.0,
+              0.0,
+              13.0
+            ]
+          },
+          "type": "cylinder"
+        },
+        "type": "boolean"
+      },
+      "transform": {
+        "rotation": {
+          "convention": "matrix_active",
+          "matrix": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "verification": {
+        "bbox": [
+          [
+            -39.645123,
+            -24.358925,
+            0.0
+          ],
+          [
+            49.309505,
+            18.836338,
+            26.0
+          ]
+        ],
+        "cad_volume": 74229.80473008867
+      }
+    },
+    {
+      "id": "Body001",
+      "material": "mat_G4_Be",
+      "name": "Безымянный::Body001",
+      "parent": null,
+      "shape": {
+        "size": [
+          125.53967300000001,
+          49.857189,
+          28.0
+        ],
+        "type": "box"
+      },
+      "transform": {
+        "rotation": {
+          "convention": "matrix_active",
+          "matrix": [
+            [
+              1.0,
+              -0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              -0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "translation": [
+          18.026245499999995,
+          -54.77883349999999,
+          14.0
+        ]
+      },
+      "verification": {
+        "bbox": [
+          [
+            -44.74359100000001,
+            -79.707428,
+            0.0
+          ],
+          [
+            80.796082,
+            -29.850238999999995,
+            28.0
+          ]
+        ],
+        "cad_volume": 175253.54570525748
+      }
+    }
+  ],
+  "format": "jinr-mc-scene",
+  "format_version": "0.1",
+  "materials": [
+    {
+      "id": "world_air",
+      "nist": "G4_AIR"
+    },
+    {
+      "id": "mat_G4_Fe",
+      "nist": "G4_Fe"
+    },
+    {
+      "id": "mat_G4_Be",
+      "nist": "G4_Be"
+    }
+  ],
+  "min_reader_version": "0.1",
+  "source": {
+    "tool": "CADGeometryConverter-recognizer",
+    "tool_version": "0.1.0"
+  },
+  "units": {
+    "angle": "deg",
+    "density": "g/cm3",
+    "length": "mm"
+  },
+  "world": {
+    "margin_percent": 10,
+    "material": "world_air"
+  }
+}

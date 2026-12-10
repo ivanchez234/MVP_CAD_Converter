@@ -1,0 +1,84 @@
+{
+  "bodies": [
+    {
+      "id": "Cone",
+      "material": "mat_G4_Br",
+      "name": "Cone::Cone",
+      "parent": null,
+      "shape": {
+        "height": 40.000000000000014,
+        "radius_bottom": 20.0,
+        "radius_top": 0.0,
+        "type": "cone"
+      },
+      "transform": {
+        "rotation": {
+          "convention": "matrix_active",
+          "matrix": [
+            [
+              1.0,
+              -0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              -0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "translation": [
+          -0.0,
+          0.0,
+          20.000000000000007
+        ]
+      },
+      "verification": {
+        "bbox": [
+          [
+            -20.0,
+            -20.0,
+            0.0
+          ],
+          [
+            20.0,
+            20.0,
+            40.000000000000014
+          ]
+        ],
+        "cad_volume": 16755.16081914558
+      }
+    }
+  ],
+  "format": "jinr-mc-scene",
+  "format_version": "0.1",
+  "materials": [
+    {
+      "id": "world_air",
+      "nist": "G4_AIR"
+    },
+    {
+      "id": "mat_G4_Br",
+      "nist": "G4_Br"
+    }
+  ],
+  "min_reader_version": "0.1",
+  "source": {
+    "tool": "CADGeometryConverter-recognizer",
+    "tool_version": "0.1.0"
+  },
+  "units": {
+    "angle": "deg",
+    "density": "g/cm3",
+    "length": "mm"
+  },
+  "world": {
+    "margin_percent": 10,
+    "material": "world_air"
+  }
+}

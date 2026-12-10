@@ -1,0 +1,19 @@
+# Local CMake/Conan products
+/build/
+/build-*/
+/CMakeUserPresets.json
+
+# Python and editor caches
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.vscode/
+.idea/
+
+# Local runs
+/out/
+/exchange/
+/geant4_scene.json
+*.log
+*.tmp

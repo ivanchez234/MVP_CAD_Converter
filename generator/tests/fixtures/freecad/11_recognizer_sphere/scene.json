@@ -1,0 +1,82 @@
+{
+  "bodies": [
+    {
+      "id": "Sphere",
+      "material": "mat_G4_Be",
+      "name": "Sphere::Sphere",
+      "parent": null,
+      "shape": {
+        "radius": 20.0,
+        "type": "sphere"
+      },
+      "transform": {
+        "rotation": {
+          "convention": "matrix_active",
+          "matrix": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "verification": {
+        "bbox": [
+          [
+            -20.0,
+            -20.0,
+            -20.0
+          ],
+          [
+            20.0,
+            20.0,
+            20.0
+          ]
+        ],
+        "cad_volume": 33510.32163829112
+      }
+    }
+  ],
+  "format": "jinr-mc-scene",
+  "format_version": "0.1",
+  "materials": [
+    {
+      "id": "world_air",
+      "nist": "G4_AIR"
+    },
+    {
+      "id": "mat_G4_Be",
+      "nist": "G4_Be"
+    }
+  ],
+  "min_reader_version": "0.1",
+  "source": {
+    "tool": "CADGeometryConverter-recognizer",
+    "tool_version": "0.1.0"
+  },
+  "units": {
+    "angle": "deg",
+    "density": "g/cm3",
+    "length": "mm"
+  },
+  "world": {
+    "margin_percent": 10,
+    "material": "world_air"
+  }
+}

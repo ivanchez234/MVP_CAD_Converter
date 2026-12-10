@@ -1,0 +1,71 @@
+{#- Расчёт в scene_app: сетки детекторов, источник частиц и число событий. Команды источника —
+    в _source.j2; сетки считает Geant4Planner._grids() в plan.py, здесь только печать. -#}
+{% import "_common.j2" as common with context %}
+{% import "app/_source.j2" as src with context %}
+{{ common.header("#") }}
+#
+# Расчёт: ./scene_app run.mac — без окна, результаты детекторов в detectors.csv{{ ", сеток — в <сетка>_*.csv" if grids }}.
+# Источник частиц — General Particle Source, команды /gps/... (справка: help /gps/).
+# Свой вариант удобно держать в копии файла под другим именем: ./scene_app my_run.mac
+/control/verbose 1
+/run/verbose 1
+# /run/numberOfThreads 4          # число потоков — только до /run/initialize
+/run/initialize
+
+{% if grids %}
+# Сетки детекторов — встроенные сетки Geant4 (справка: help /score/). Половины размеров и число
+# ячеек посчитаны из шага в scene.json; шаг поменять — nBin и boxSize вместе.
+{% for g in grids %}
+# {{ g.name }}: {{ g.summary|comment }}
+/score/create/boxMesh {{ g.name }}
+/score/mesh/boxSize {{ g.half|map("num")|join(" ") }} mm
+/score/mesh/nBin {{ g.n|join(" ") }}
+/score/mesh/translate/xyz {{ g.center|map("num")|join(" ") }} mm
+{% for q in g.quantities %}
+{% if q.geometry %}
+/mcscene/score/effectiveDose {{ q.primitive }} {{ q.geometry }}
+{% else %}
+/score/quantity/{{ q.quantity|score_command }} {{ q.primitive }} {{ q.quantity|score_unit }}
+{% endif %}
+{% if q.bin is not none and q.particle == "all" %}
+/score/filter/kineticEnergy f_{{ q.primitive }} {{ q.e_low|num }} {{ q.e_high|num }} MeV
+{% elif q.bin is not none %}
+/score/filter/particleWithKineticEnergy f_{{ q.primitive }} {{ q.e_low|num }} {{ q.e_high|num }} MeV {{ q.particle }}
+{% elif q.particle != "all" %}
+/score/filter/particle f_{{ q.primitive }} {{ q.particle }}
+{% endif %}
+{% endfor %}
+/score/close
+{% endfor %}
+
+{% endif %}
+{{ src.source() -}}
+{% if not source_commands %}
+#
+# Другие варианты:
+#   пучок вдоль +z:      /gps/direction 0 0 1                (вместо /gps/ang/type iso)
+#   круг радиусом 5 см:  /gps/pos/type Plane  /gps/pos/shape Circle  /gps/pos/radius 5 cm
+#   шар:                 /gps/pos/type Volume  /gps/pos/shape Sphere  /gps/pos/radius 10 cm
+#   конус 10°:           /gps/ang/type iso  /gps/ang/maxtheta 10 deg
+#   другая частица:      /gps/particle gamma  /gps/energy 662 keV
+{% endif %}
+{% if not has_beam_on %}
+
+/run/beamOn 1000
+{% endif %}
+{% if grids %}
+
+# Сетки: Geant4 пишет все величины сетки в <сетка>.raw.csv, grids.py делает из них таблицы
+# (по числу на ячейку, как dose.csv, и общую таблицу с погрешностями). Нет python3 — запустите
+# grids.py потом вручную; raw-файлы остаются.
+{% for g in grids %}
+/score/dumpAllQuantitiesToFile {{ g.name }} {{ g.name }}.raw.csv
+{% endfor %}
+/control/shell python3 grids.py
+{% endif %}
+{% if spectra_by_particle %}
+
+# Эффективная доза из спектров по частицам (приближённо: коэффициент — в середине бина) —
+# effective_dose_from_spectrum.csv; геометрия облучения — аргументом (по умолчанию WORST).
+/control/shell python3 effective_dose.py
+{% endif %}

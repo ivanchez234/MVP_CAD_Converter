@@ -1,0 +1,239 @@
+{
+  "generator": {
+    "name": "mcscene",
+    "version": "0.1.0"
+  },
+  "target": "geant4",
+  "namespace": "custom_materials",
+  "flags": {
+    "unsafe_skip_checks": false
+  },
+  "input": {
+    "file": "custom_materials.json",
+    "sha256": "382cc0c5d9ff83aadae907e1f3001536462b1723677023d5d58f575cffdc7687",
+    "format_version": "0.1"
+  },
+  "world": {
+    "material": "air",
+    "half_size_mm": [
+      1045.0,
+      55.0,
+      55.0
+    ],
+    "margin_percent": 10.0
+  },
+  "materials": [
+    {
+      "id": "air",
+      "geant4": "G4_AIR"
+    },
+    {
+      "id": "Asphalt_Concrete",
+      "geant4": "Asphalt_Concrete"
+    },
+    {
+      "id": "Basalt",
+      "geant4": "Basalt"
+    },
+    {
+      "id": "BitumenMat",
+      "geant4": "BitumenMat"
+    },
+    {
+      "id": "Brick",
+      "geant4": "Brick"
+    },
+    {
+      "id": "Carton",
+      "geant4": "Carton"
+    },
+    {
+      "id": "CementSandMortar",
+      "geant4": "CementSandMortar"
+    },
+    {
+      "id": "Linoleum",
+      "geant4": "Linoleum"
+    },
+    {
+      "id": "PolystyreneFoam",
+      "geant4": "PolystyreneFoam"
+    },
+    {
+      "id": "Ruberoid_on_Mastic",
+      "geant4": "Ruberoid_on_Mastic"
+    },
+    {
+      "id": "Wadding",
+      "geant4": "Wadding"
+    },
+    {
+      "id": "polyethylene_atoms",
+      "geant4": "polyethylene_atoms"
+    },
+    {
+      "id": "air_low",
+      "geant4": "air_low"
+    },
+    {
+      "id": "lead",
+      "geant4": "G4_Pb"
+    }
+  ],
+  "bodies": [
+    {
+      "id": "b_Asphalt_Concrete",
+      "volume": "b_Asphalt_Concrete",
+      "mother": "world",
+      "material": "Asphalt_Concrete",
+      "cad_volume_mm3": 1000000.0,
+      "probes": 9
+    },
+    {
+      "id": "b_Basalt",
+      "volume": "b_Basalt",
+      "mother": "world",
+      "material": "Basalt",
+      "cad_volume_mm3": 1000000.0,
+      "probes": 9
+    },
+    {
+      "id": "b_BitumenMat",
+      "volume": "b_BitumenMat",
+      "mother": "world",
+      "material": "BitumenMat",
+      "cad_volume_mm3": 1000000.0,
+      "probes": 9
+    },
+    {
+      "id": "b_Brick",
+      "volume": "b_Brick",
+      "mother": "world",
+      "material": "Brick",
+      "cad_volume_mm3": 1000000.0,
+      "probes": 9
+    },
+    {
+      "id": "b_Carton",
+      "volume": "b_Carton",
+      "mother": "world",
+      "material": "Carton",
+      "cad_volume_mm3": 1000000.0,
+      "probes": 9
+    },
+    {
+      "id": "b_CementSandMortar",
+      "volume": "b_CementSandMortar",
+      "mother": "world",
+      "material": "CementSandMortar",
+      "cad_volume_mm3": 1000000.0,
+      "probes": 9
+    },
+    {
+      "id": "b_Linoleum",
+      "volume": "b_Linoleum",
+      "mother": "world",
+      "material": "Linoleum",
+      "cad_volume_mm3": 1000000.0,
+      "probes": 9
+    },
+    {
+      "id": "b_PolystyreneFoam",
+      "volume": "b_PolystyreneFoam",
+      "mother": "world",
+      "material": "PolystyreneFoam",
+      "cad_volume_mm3": 1000000.0,
+      "probes": 9
+    },
+    {
+      "id": "b_Ruberoid_on_Mastic",
+      "volume": "b_Ruberoid_on_Mastic",
+      "mother": "world",
+      "material": "Ruberoid_on_Mastic",
+      "cad_volume_mm3": 1000000.0,
+      "probes": 9
+    },
+    {
+      "id": "b_Wadding",
+      "volume": "b_Wadding",
+      "mother": "world",
+      "material": "Wadding",
+      "cad_volume_mm3": 1000000.0,
+      "probes": 9
+    },
+    {
+      "id": "b_polyethylene_atoms",
+      "volume": "b_polyethylene_atoms",
+      "mother": "world",
+      "material": "polyethylene_atoms",
+      "cad_volume_mm3": 1000000.0,
+      "probes": 9
+    },
+    {
+      "id": "b_air_low",
+      "volume": "b_air_low",
+      "mother": "world",
+      "material": "air_low",
+      "cad_volume_mm3": 1000000.0,
+      "probes": 9
+    },
+    {
+      "id": "b_lead",
+      "volume": "b_lead",
+      "mother": "world",
+      "material": "lead",
+      "cad_volume_mm3": 1000000.0,
+      "probes": 9
+    }
+  ],
+  "diagnostics": [
+    {
+      "level": "INFO",
+      "code": "I202",
+      "where": "materials/air",
+      "message": "только NIST-имя: для Geant4 хватит, для FLUKA/MCNP генератор возьмёт состав из базы NIST"
+    },
+    {
+      "level": "INFO",
+      "code": "I202",
+      "where": "materials/lead",
+      "message": "только NIST-имя: для Geant4 хватит, для FLUKA/MCNP генератор возьмёт состав из базы NIST"
+    },
+    {
+      "level": "INFO",
+      "code": "I411",
+      "where": "materials/Asphalt_Concrete/composition",
+      "message": "сумма долей 1.00001: Geant4 получит доли, нормированные на 1"
+    },
+    {
+      "level": "INFO",
+      "code": "I411",
+      "where": "materials/BitumenMat/composition",
+      "message": "сумма долей 0.999982: Geant4 получит доли, нормированные на 1"
+    },
+    {
+      "level": "INFO",
+      "code": "I411",
+      "where": "materials/CementSandMortar/composition",
+      "message": "сумма долей 1.00006: Geant4 получит доли, нормированные на 1"
+    },
+    {
+      "level": "INFO",
+      "code": "I411",
+      "where": "materials/Linoleum/composition",
+      "message": "сумма долей 1.0001: Geant4 получит доли, нормированные на 1"
+    },
+    {
+      "level": "INFO",
+      "code": "I411",
+      "where": "materials/PolystyreneFoam/composition",
+      "message": "сумма долей 1.00005: Geant4 получит доли, нормированные на 1"
+    },
+    {
+      "level": "INFO",
+      "code": "I411",
+      "where": "materials/Ruberoid_on_Mastic/composition",
+      "message": "сумма долей 0.99996: Geant4 получит доли, нормированные на 1"
+    }
+  ]
+}

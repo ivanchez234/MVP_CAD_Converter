@@ -1,0 +1,78 @@
+{
+  "generator": {
+    "name": "mcscene",
+    "version": "0.1.0"
+  },
+  "target": "geant4",
+  "namespace": "boolean_wall",
+  "flags": {
+    "unsafe_skip_checks": false
+  },
+  "input": {
+    "file": "boolean_wall.json",
+    "sha256": "364c17081916d84c852da56b8736c0e07c95778f00c7870b2c45d06046e7b0bf",
+    "format_version": "0.1"
+  },
+  "world": {
+    "material": "air",
+    "half_size_mm": [
+      1100.0,
+      1650.0,
+      1100.0
+    ],
+    "margin_percent": 10.0
+  },
+  "materials": [
+    {
+      "id": "air",
+      "geant4": "G4_AIR"
+    },
+    {
+      "id": "concrete",
+      "geant4": "G4_CONCRETE"
+    },
+    {
+      "id": "iron",
+      "geant4": "G4_Fe"
+    }
+  ],
+  "bodies": [
+    {
+      "id": "wall",
+      "volume": "wall",
+      "mother": "world",
+      "material": "concrete",
+      "cad_volume_mm3": 2984292036.732051,
+      "probes": 15,
+      "voids": 7
+    },
+    {
+      "id": "pipe",
+      "volume": "pipe",
+      "mother": "world",
+      "material": "iron",
+      "cad_volume_mm3": 10053096.49148734,
+      "probes": 7
+    }
+  ],
+  "diagnostics": [
+    {
+      "level": "INFO",
+      "code": "I202",
+      "where": "materials/air",
+      "message": "только NIST-имя: для Geant4 хватит, для FLUKA/MCNP генератор возьмёт состав из базы NIST"
+    },
+    {
+      "level": "INFO",
+      "code": "I202",
+      "where": "materials/concrete",
+      "message": "только NIST-имя: для Geant4 хватит, для FLUKA/MCNP генератор возьмёт состав из базы NIST"
+    },
+    {
+      "level": "INFO",
+      "code": "I202",
+      "where": "materials/iron",
+      "message": "только NIST-имя: для Geant4 хватит, для FLUKA/MCNP генератор возьмёт состав из базы NIST"
+    }
+  ]
+}

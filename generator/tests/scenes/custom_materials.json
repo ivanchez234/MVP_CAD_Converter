@@ -1,0 +1,904 @@
+{
+  "format": "jinr-mc-scene",
+  "format_version": "0.1",
+  "source": {
+    "tool": "hand-written",
+    "document": "tests/scenes/custom_materials.json"
+  },
+  "units": {
+    "length": "mm",
+    "angle": "deg",
+    "density": "g/cm3"
+  },
+  "extensions_used": ["JINR_gas"],
+  "world": {
+    "material": "air",
+    "margin_percent": 10
+  },
+  "materials": [
+    {
+      "id": "air",
+      "name": "Воздух",
+      "nist": "G4_AIR"
+    },
+    {
+      "id": "Asphalt_Concrete",
+      "name": "Асфальтобетон",
+      "density": 2.44792,
+      "state": "solid",
+      "composition": {
+        "basis": "mass",
+        "components": [
+          {
+            "element": "C",
+            "fraction": 0.1579
+          },
+          {
+            "element": "Ca",
+            "fraction": 0.2202
+          },
+          {
+            "element": "H",
+            "fraction": 0.0009072
+          },
+          {
+            "element": "O",
+            "fraction": 0.4574
+          },
+          {
+            "element": "Si",
+            "fraction": 0.1636
+          }
+        ]
+      },
+      "provenance": "модель фотоинжектора (geometry_materials.csv, 13.11.2026)"
+    },
+    {
+      "id": "Basalt",
+      "name": "Базальт",
+      "density": 2.9,
+      "state": "solid",
+      "composition": {
+        "basis": "mass",
+        "components": [
+          {
+            "element": "Al",
+            "fraction": 0.14
+          },
+          {
+            "element": "Ca",
+            "fraction": 0.05
+          },
+          {
+            "element": "Fe",
+            "fraction": 0.05
+          },
+          {
+            "element": "K",
+            "fraction": 0.005
+          },
+          {
+            "element": "Mg",
+            "fraction": 0.04
+          },
+          {
+            "element": "Na",
+            "fraction": 0.005
+          },
+          {
+            "element": "O",
+            "fraction": 0.48
+          },
+          {
+            "element": "Si",
+            "fraction": 0.22
+          },
+          {
+            "element": "Ti",
+            "fraction": 0.01
+          }
+        ]
+      },
+      "provenance": "модель фотоинжектора (geometry_materials.csv, 13.11.2026)"
+    },
+    {
+      "id": "BitumenMat",
+      "name": "Битумный мат",
+      "density": 1.05,
+      "state": "solid",
+      "composition": {
+        "basis": "mass",
+        "components": [
+          {
+            "element": "C",
+            "fraction": 0.9189
+          },
+          {
+            "element": "H",
+            "fraction": 0.009072
+          },
+          {
+            "element": "O",
+            "fraction": 0.07201
+          }
+        ]
+      },
+      "provenance": "модель фотоинжектора (geometry_materials.csv, 13.11.2026)"
+    },
+    {
+      "id": "Brick",
+      "name": "Кирпич",
+      "density": 1.8,
+      "state": "solid",
+      "composition": {
+        "basis": "mass",
+        "components": [
+          {
+            "element": "Ca",
+            "fraction": 0.15
+          },
+          {
+            "element": "O",
+            "fraction": 0.5
+          },
+          {
+            "element": "Si",
+            "fraction": 0.35
+          }
+        ]
+      },
+      "provenance": "модель фотоинжектора (geometry_materials.csv, 13.11.2026)"
+    },
+    {
+      "id": "Carton",
+      "name": "Картон",
+      "density": 0.8,
+      "state": "solid",
+      "composition": {
+        "basis": "mass",
+        "components": [
+          {
+            "element": "Ca",
+            "fraction": 0.233
+          },
+          {
+            "element": "H",
+            "fraction": 0.023
+          },
+          {
+            "element": "O",
+            "fraction": 0.558
+          },
+          {
+            "element": "S",
+            "fraction": 0.186
+          }
+        ]
+      },
+      "provenance": "модель фотоинжектора (geometry_materials.csv, 13.11.2026)"
+    },
+    {
+      "id": "CementSandMortar",
+      "name": "Цементно-песчаный раствор",
+      "density": 2.05,
+      "state": "solid",
+      "composition": {
+        "basis": "mass",
+        "components": [
+          {
+            "element": "Ca",
+            "fraction": 0.1269
+          },
+          {
+            "element": "H",
+            "fraction": 0.01086
+          },
+          {
+            "element": "O",
+            "fraction": 0.5232
+          },
+          {
+            "element": "Si",
+            "fraction": 0.3391
+          }
+        ]
+      },
+      "provenance": "модель фотоинжектора (geometry_materials.csv, 13.11.2026)"
+    },
+    {
+      "id": "Linoleum",
+      "name": "Линолеум",
+      "density": 1.4,
+      "state": "solid",
+      "composition": {
+        "basis": "mass",
+        "components": [
+          {
+            "element": "C",
+            "fraction": 0.215
+          },
+          {
+            "element": "Ca",
+            "fraction": 0.1509
+          },
+          {
+            "element": "Cl",
+            "fraction": 0.2553
+          },
+          {
+            "element": "H",
+            "fraction": 0.02177
+          },
+          {
+            "element": "Na",
+            "fraction": 0.009644
+          },
+          {
+            "element": "O",
+            "fraction": 0.2539
+          },
+          {
+            "element": "Si",
+            "fraction": 0.03366
+          },
+          {
+            "element": "Ti",
+            "fraction": 0.05993
+          }
+        ]
+      },
+      "provenance": "модель фотоинжектора (geometry_materials.csv, 13.11.2026)"
+    },
+    {
+      "id": "PolystyreneFoam",
+      "name": "Пенополистирол",
+      "density": 0.025,
+      "state": "solid",
+      "composition": {
+        "basis": "mass",
+        "components": [
+          {
+            "element": "Ar",
+            "fraction": 0.01252
+          },
+          {
+            "element": "C",
+            "fraction": 0.02209
+          },
+          {
+            "element": "H",
+            "fraction": 0.001843
+          },
+          {
+            "element": "N",
+            "fraction": 0.7373
+          },
+          {
+            "element": "O",
+            "fraction": 0.2263
+          }
+        ]
+      },
+      "provenance": "модель фотоинжектора (geometry_materials.csv, 13.11.2026)"
+    },
+    {
+      "id": "Ruberoid_on_Mastic",
+      "name": "Рубероид на мастике",
+      "density": 1.13,
+      "state": "solid",
+      "composition": {
+        "basis": "mass",
+        "components": [
+          {
+            "element": "C",
+            "fraction": 0.783
+          },
+          {
+            "element": "H",
+            "fraction": 0.09856
+          },
+          {
+            "element": "O",
+            "fraction": 0.1184
+          }
+        ]
+      },
+      "provenance": "модель фотоинжектора (geometry_materials.csv, 13.11.2026)"
+    },
+    {
+      "id": "Wadding",
+      "name": "Вата",
+      "density": 0.1,
+      "state": "solid",
+      "composition": {
+        "basis": "mass",
+        "components": [
+          {
+            "element": "Al",
+            "fraction": 0.08
+          },
+          {
+            "element": "Ca",
+            "fraction": 0.12
+          },
+          {
+            "element": "Fe",
+            "fraction": 0.07
+          },
+          {
+            "element": "Mg",
+            "fraction": 0.06
+          },
+          {
+            "element": "O",
+            "fraction": 0.45
+          },
+          {
+            "element": "Si",
+            "fraction": 0.22
+          }
+        ]
+      },
+      "provenance": "модель фотоинжектора (geometry_materials.csv, 13.11.2026)"
+    },
+    {
+      "id": "polyethylene_atoms",
+      "name": "Полиэтилен (по атомам, CH2)",
+      "density": 0.94,
+      "state": "solid",
+      "composition": {
+        "basis": "atom",
+        "components": [
+          {
+            "element": "C",
+            "fraction": 0.333333
+          },
+          {
+            "element": "H",
+            "fraction": 0.666667
+          }
+        ]
+      },
+      "provenance": "формула (C2H4)n"
+    },
+    {
+      "id": "air_low",
+      "name": "Разреженный воздух (около 1e-6 Па)",
+      "density": 1.19e-14,
+      "state": "gas",
+      "extensions": {"JINR_gas": {"temperature_K": 373.15}},
+      "composition": {
+        "basis": "mass",
+        "components": [
+          {
+            "element": "N",
+            "fraction": 0.755
+          },
+          {
+            "element": "O",
+            "fraction": 0.232
+          },
+          {
+            "element": "Ar",
+            "fraction": 0.013
+          }
+        ]
+      },
+      "provenance": "плотность воздуха при 1 атм, умноженная на отношение давлений"
+    },
+    {
+      "id": "lead",
+      "name": "Свинец",
+      "nist": "G4_Pb"
+    }
+  ],
+  "bodies": [
+    {
+      "id": "b_Asphalt_Concrete",
+      "name": "Кубик 100 мм: Асфальтобетон",
+      "parent": null,
+      "material": "Asphalt_Concrete",
+      "transform": {
+        "translation": [
+          -900.0,
+          0,
+          0
+        ],
+        "rotation": {
+          "convention": "identity"
+        }
+      },
+      "shape": {
+        "type": "box",
+        "size": [
+          100,
+          100,
+          100
+        ]
+      },
+      "verification": {
+        "cad_volume": 1000000.0,
+        "bbox": [
+          [
+            -950.0,
+            -50.0,
+            -50.0
+          ],
+          [
+            -850.0,
+            50.0,
+            50.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "b_Basalt",
+      "name": "Кубик 100 мм: Базальт",
+      "parent": null,
+      "material": "Basalt",
+      "transform": {
+        "translation": [
+          -750.0,
+          0,
+          0
+        ],
+        "rotation": {
+          "convention": "identity"
+        }
+      },
+      "shape": {
+        "type": "box",
+        "size": [
+          100,
+          100,
+          100
+        ]
+      },
+      "verification": {
+        "cad_volume": 1000000.0,
+        "bbox": [
+          [
+            -800.0,
+            -50.0,
+            -50.0
+          ],
+          [
+            -700.0,
+            50.0,
+            50.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "b_BitumenMat",
+      "name": "Кубик 100 мм: Битумный мат",
+      "parent": null,
+      "material": "BitumenMat",
+      "transform": {
+        "translation": [
+          -600.0,
+          0,
+          0
+        ],
+        "rotation": {
+          "convention": "identity"
+        }
+      },
+      "shape": {
+        "type": "box",
+        "size": [
+          100,
+          100,
+          100
+        ]
+      },
+      "verification": {
+        "cad_volume": 1000000.0,
+        "bbox": [
+          [
+            -650.0,
+            -50.0,
+            -50.0
+          ],
+          [
+            -550.0,
+            50.0,
+            50.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "b_Brick",
+      "name": "Кубик 100 мм: Кирпич",
+      "parent": null,
+      "material": "Brick",
+      "transform": {
+        "translation": [
+          -450.0,
+          0,
+          0
+        ],
+        "rotation": {
+          "convention": "identity"
+        }
+      },
+      "shape": {
+        "type": "box",
+        "size": [
+          100,
+          100,
+          100
+        ]
+      },
+      "verification": {
+        "cad_volume": 1000000.0,
+        "bbox": [
+          [
+            -500.0,
+            -50.0,
+            -50.0
+          ],
+          [
+            -400.0,
+            50.0,
+            50.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "b_Carton",
+      "name": "Кубик 100 мм: Картон",
+      "parent": null,
+      "material": "Carton",
+      "transform": {
+        "translation": [
+          -300.0,
+          0,
+          0
+        ],
+        "rotation": {
+          "convention": "identity"
+        }
+      },
+      "shape": {
+        "type": "box",
+        "size": [
+          100,
+          100,
+          100
+        ]
+      },
+      "verification": {
+        "cad_volume": 1000000.0,
+        "bbox": [
+          [
+            -350.0,
+            -50.0,
+            -50.0
+          ],
+          [
+            -250.0,
+            50.0,
+            50.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "b_CementSandMortar",
+      "name": "Кубик 100 мм: Цементно-песчаный раствор",
+      "parent": null,
+      "material": "CementSandMortar",
+      "transform": {
+        "translation": [
+          -150.0,
+          0,
+          0
+        ],
+        "rotation": {
+          "convention": "identity"
+        }
+      },
+      "shape": {
+        "type": "box",
+        "size": [
+          100,
+          100,
+          100
+        ]
+      },
+      "verification": {
+        "cad_volume": 1000000.0,
+        "bbox": [
+          [
+            -200.0,
+            -50.0,
+            -50.0
+          ],
+          [
+            -100.0,
+            50.0,
+            50.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "b_Linoleum",
+      "name": "Кубик 100 мм: Линолеум",
+      "parent": null,
+      "material": "Linoleum",
+      "transform": {
+        "translation": [
+          0.0,
+          0,
+          0
+        ],
+        "rotation": {
+          "convention": "identity"
+        }
+      },
+      "shape": {
+        "type": "box",
+        "size": [
+          100,
+          100,
+          100
+        ]
+      },
+      "verification": {
+        "cad_volume": 1000000.0,
+        "bbox": [
+          [
+            -50.0,
+            -50.0,
+            -50.0
+          ],
+          [
+            50.0,
+            50.0,
+            50.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "b_PolystyreneFoam",
+      "name": "Кубик 100 мм: Пенополистирол",
+      "parent": null,
+      "material": "PolystyreneFoam",
+      "transform": {
+        "translation": [
+          150.0,
+          0,
+          0
+        ],
+        "rotation": {
+          "convention": "identity"
+        }
+      },
+      "shape": {
+        "type": "box",
+        "size": [
+          100,
+          100,
+          100
+        ]
+      },
+      "verification": {
+        "cad_volume": 1000000.0,
+        "bbox": [
+          [
+            100.0,
+            -50.0,
+            -50.0
+          ],
+          [
+            200.0,
+            50.0,
+            50.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "b_Ruberoid_on_Mastic",
+      "name": "Кубик 100 мм: Рубероид на мастике",
+      "parent": null,
+      "material": "Ruberoid_on_Mastic",
+      "transform": {
+        "translation": [
+          300.0,
+          0,
+          0
+        ],
+        "rotation": {
+          "convention": "identity"
+        }
+      },
+      "shape": {
+        "type": "box",
+        "size": [
+          100,
+          100,
+          100
+        ]
+      },
+      "verification": {
+        "cad_volume": 1000000.0,
+        "bbox": [
+          [
+            250.0,
+            -50.0,
+            -50.0
+          ],
+          [
+            350.0,
+            50.0,
+            50.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "b_Wadding",
+      "name": "Кубик 100 мм: Вата",
+      "parent": null,
+      "material": "Wadding",
+      "transform": {
+        "translation": [
+          450.0,
+          0,
+          0
+        ],
+        "rotation": {
+          "convention": "identity"
+        }
+      },
+      "shape": {
+        "type": "box",
+        "size": [
+          100,
+          100,
+          100
+        ]
+      },
+      "verification": {
+        "cad_volume": 1000000.0,
+        "bbox": [
+          [
+            400.0,
+            -50.0,
+            -50.0
+          ],
+          [
+            500.0,
+            50.0,
+            50.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "b_polyethylene_atoms",
+      "name": "Кубик 100 мм: Полиэтилен (по атомам, CH2)",
+      "parent": null,
+      "material": "polyethylene_atoms",
+      "transform": {
+        "translation": [
+          600.0,
+          0,
+          0
+        ],
+        "rotation": {
+          "convention": "identity"
+        }
+      },
+      "shape": {
+        "type": "box",
+        "size": [
+          100,
+          100,
+          100
+        ]
+      },
+      "verification": {
+        "cad_volume": 1000000.0,
+        "bbox": [
+          [
+            550.0,
+            -50.0,
+            -50.0
+          ],
+          [
+            650.0,
+            50.0,
+            50.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "b_air_low",
+      "name": "Кубик 100 мм: Разреженный воздух (около 1e-6 Па)",
+      "parent": null,
+      "material": "air_low",
+      "transform": {
+        "translation": [
+          750.0,
+          0,
+          0
+        ],
+        "rotation": {
+          "convention": "identity"
+        }
+      },
+      "shape": {
+        "type": "box",
+        "size": [
+          100,
+          100,
+          100
+        ]
+      },
+      "verification": {
+        "cad_volume": 1000000.0,
+        "bbox": [
+          [
+            700.0,
+            -50.0,
+            -50.0
+          ],
+          [
+            800.0,
+            50.0,
+            50.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "b_lead",
+      "name": "Кубик 100 мм: Свинец",
+      "parent": null,
+      "material": "lead",
+      "transform": {
+        "translation": [
+          900.0,
+          0,
+          0
+        ],
+        "rotation": {
+          "convention": "identity"
+        }
+      },
+      "shape": {
+        "type": "box",
+        "size": [
+          100,
+          100,
+          100
+        ]
+      },
+      "verification": {
+        "cad_volume": 1000000.0,
+        "bbox": [
+          [
+            850.0,
+            -50.0,
+            -50.0
+          ],
+          [
+            950.0,
+            50.0,
+            50.0
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{#- Команды источника для vis.mac и run.mac: из extensions.JINR_source_macro (поле «Источник
+    частиц» в аддоне), иначе пример. with_beam_on=false — без строк /run/beamOn (для окна). -#}
+{% macro source(with_beam_on=true) %}
+{% if source_commands %}
+# Источник — из scene.json (поле «Источник частиц» в аддоне):
+{% for c in source_commands %}
+{% if with_beam_on or c.split()[:1] != ["/run/beamOn"] %}
+{{ c }}
+{% endif %}
+{% endfor %}
+{% else %}
+# Пример: точечный изотропный источник нейтронов 1 МэВ в начале координат — поменяйте под свою задачу.
+/gps/particle neutron
+/gps/energy 1 MeV
+/gps/pos/type Point
+/gps/pos/centre 0 0 0 mm
+/gps/ang/type iso
+{% endif %}
+{% endmacro %}

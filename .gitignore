@@ -1,0 +1,52 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Build products
+build/
+build-*/
+cmake-build-*/
+CMakeUserPresets.json
+*.o
+*.obj
+*.so
+*.dll
+*.exe
+*.a
+*.lib
+
+# Local editors and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*~
+*.swp
+
+# Local exports and verification results
+/exchange/
+/geant4_scene.json
+/examples/
+/mvp-output/
+/mvp-handoff/
+*.log
+*.FCStd
+*.FCBak
+*.brep
+*.step
+*.stp
+*.zip
+
+# Локальные окружения и результаты генератора
+.venv311/
+/out/
+/generator/out/
+
+# CAD-модели, которые используются тестами генератора
+!/generator/tests/fixtures/freecad/*/model.FCStd

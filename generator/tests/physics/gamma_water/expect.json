@@ -1,0 +1,62 @@
+{
+  "about": "Гамма 1 МэВ узким пучком в водяной шар W: энергия выделяется (в основном электронами), доза = энерговыделение / масса шара для каждой частицы, нейтронов нет, энергии выделяется не больше, чем принесли. Сетка hall: сумма энерговыделения по ячейкам = энерговыделению в шаре (одни и те же шаги; вне шара — вакуум). Эффективная доза: у all = сумме по частицам (гамма + электроны); пересчёт спектров скриптом effective_dose.py сходится с расчётом в пределах 20 % (коэффициент в середине бина).",
+  "events": 2000,
+  "checks": [
+    {
+      "check": "positive",
+      "detector": "W",
+      "quantity": "energy_deposit",
+      "particle": "all"
+    },
+    {
+      "check": "positive",
+      "detector": "W",
+      "quantity": "energy_deposit",
+      "particle": "e-"
+    },
+    {
+      "check": "positive",
+      "detector": "W",
+      "quantity": "spectrum",
+      "particle": "gamma",
+      "energy_MeV": 1
+    },
+    {
+      "check": "dose_is_edep_over_mass",
+      "detector": "W"
+    },
+    {
+      "check": "zero",
+      "detector": "W",
+      "particle": "neutron"
+    },
+    {
+      "check": "energy_balance",
+      "detector": "W",
+      "energy_MeV": 1
+    },
+    {
+      "check": "grid_sum_equals_detector",
+      "grid": "hall",
+      "detector": "W",
+      "quantity": "energy_deposit",
+      "particle": "all"
+    },
+    {
+      "check": "positive",
+      "detector": "W",
+      "quantity": "effective_dose",
+      "particle": "all"
+    },
+    {
+      "check": "parts_sum_equals_all",
+      "detector": "W",
+      "quantity": "effective_dose"
+    },
+    {
+      "check": "effective_dose_from_spectrum_close",
+      "detector": "W",
+      "rel": 0.2
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+{
+  "format": "jinr-mc-scene",
+  "format_version": "0.1",
+  "source": {
+    "tool": "hand-written",
+    "document": "tests/physics/gamma_water/scene.json"
+  },
+  "units": {
+    "length": "mm",
+    "angle": "deg",
+    "density": "g/cm3"
+  },
+  "extensions_used": [
+    "JINR_detector",
+    "JINR_source_macro",
+    "JINR_scoring"
+  ],
+  "extensions": {
+    "JINR_source_macro": {
+      "commands": [
+        "# гамма 1 МэВ узким пучком через центр водяного шара",
+        "/gps/particle gamma",
+        "/gps/energy 1 MeV",
+        "/gps/pos/type Point",
+        "/gps/pos/centre -250 0 0 mm",
+        "/gps/direction 1 0 0",
+        "/run/beamOn 2000"
+      ]
+    },
+    "JINR_scoring": {
+      "grids": [
+        {
+          "name": "hall",
+          "step_mm": [
+            100,
+            100,
+            100
+          ],
+          "quantities": [
+            "energy_deposit"
+          ],
+          "particles": [
+            "all"
+          ]
+        }
+      ]
+    }
+  },
+  "world": {
+    "material": "vacuum",
+    "margin_percent": 10
+  },
+  "materials": [
+    {
+      "id": "vacuum",
+      "name": "Вакуум",
+      "nist": "G4_Galactic"
+    },
+    {
+      "id": "water",
+      "name": "Вода (свой состав, H2O по атомам)",
+      "density": 1.0,
+      "state": "liquid",
+      "composition": {
+        "basis": "atom",
+        "components": [
+          {
+            "element": "H",
+            "fraction": 0.6666666666666666
+          },
+          {
+            "element": "O",
+            "fraction": 0.3333333333333333
+          }
+        ]
+      }
+    }
+  ],
+  "bodies": [
+    {
+      "id": "Room",
+      "name": "Вакуумная комната 600×400×400",
+      "parent": null,
+      "material": "vacuum",
+      "transform": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "rotation": {
+          "convention": "identity"
+        }
+      },
+      "shape": {
+        "type": "box",
+        "size": [
+          600,
+          400,
+          400
+        ]
+      },
+      "verification": {
+        "cad_volume": 96000000,
+        "bbox": [
+          [
+            -300,
+            -200,
+            -200
+          ],
+          [
+            300,
+            200,
+            200
+          ]
+        ]
+      }
+    },
+    {
+      "id": "W",
+      "name": "Водяной шар-детектор R50",
+      "parent": "Room",
+      "material": "water",
+      "transform": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "rotation": {
+          "convention": "identity"
+        }
+      },
+      "shape": {
+        "type": "sphere",
+        "radius": 50
+      },
+      "verification": {
+        "cad_volume": 523598.7755982988,
+        "bbox": [
+          [
+            -50,
+            -50,
+            -50
+          ],
+          [
+            50,
+            50,
+            50
+          ]
+        ]
+      },
+      "extensions": {
+        "JINR_detector": {
+          "name": "W",
+          "quantities": [
+            "energy_deposit",
+            "dose",
+            "spectrum",
+            "effective_dose"
+          ],
+          "particles": [
+            "all",
+            "gamma",
+            "e-",
+            "neutron"
+          ],
+          "spectrum": {
+            "min_MeV": 0.01,
+            "max_MeV": 10,
+            "bins": 25,
+            "scale": "log"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "format": "jinr-mc-scene",
+  "format_version": "0.1",
+  "source": {"tool": "hand-written", "document": "tests/scenes/booleans.json"},
+  "units": {"length": "mm", "angle": "deg", "density": "g/cm3"},
+  "world": {"material": "air", "margin_percent": 10},
+  "materials": [
+    {"id": "air", "name": "Воздух", "nist": "G4_AIR"},
+    {"id": "aluminium", "name": "Алюминий", "nist": "G4_Al"},
+    {"id": "iron", "name": "Железо", "nist": "G4_Fe"},
+    {"id": "copper", "name": "Медь", "nist": "G4_Cu"},
+    {"id": "lead", "name": "Свинец", "nist": "G4_Pb"}
+  ],
+  "bodies": [
+    {
+      "id": "lshape",
+      "name": "Уголок: объединение двух брусков 100×20×20 и 20×100×20",
+      "parent": null,
+      "material": "aluminium",
+      "transform": {"translation": [-300, 0, 0], "rotation": {"convention": "identity"}},
+      "shape": {
+        "type": "boolean", "op": "union",
+        "left": {"type": "box", "size": [100, 20, 20]},
+        "right": {"type": "box", "size": [20, 100, 20],
+                  "transform": {"translation": [40, 40, 0], "rotation": {"convention": "identity"}}}
+      },
+      "verification": {
+        "cad_volume": 72000,
+        "bbox": [[-350.0, -10.0, -10.0], [-250.0, 90.0, 10.0]]
+      }
+    },
+    {
+      "id": "block",
+      "name": "Блок 200×100×100 с двумя сквозными отверстиями R20: (A − B) − C, повёрнут на 30° вокруг z",
+      "parent": null,
+      "material": "iron",
+      "transform": {
+        "translation": [0, 300, 0],
+        "rotation": {"convention": "euler_xyz_extrinsic_deg", "angles": [0, 0, 30]}
+      },
+      "shape": {
+        "type": "boolean", "op": "subtract",
+        "left": {
+          "type": "boolean", "op": "subtract",
+          "left": {"type": "box", "size": [200, 100, 100]},
+          "right": {"type": "cylinder", "radius": 20, "height": 120,
+                    "transform": {"translation": [-50, 0, 0], "rotation": {"convention": "identity"}}}
+        },
+        "right": {"type": "cylinder", "radius": 20, "height": 120,
+                  "transform": {"translation": [50, 0, 0], "rotation": {"convention": "identity"}}}
+      },
+      "verification": {
+        "cad_volume": 1748672.5877128164,
+        "bbox": [[-111.602540378, 206.698729811, -50.0], [111.602540378, 393.301270189, 50.0]]
+      }
+    },
+    {
+      "id": "post",
+      "name": "Столбик: объединение бруска 120×60×40 (повёрнут на 30° вокруг z и сдвинут) и цилиндра R15 H100",
+      "parent": null,
+      "material": "copper",
+      "transform": {"translation": [300, 0, 0], "rotation": {"convention": "identity"}},
+      "shape": {
+        "type": "boolean", "op": "union",
+        "left": {"type": "box", "size": [120, 60, 40],
+                 "transform": {"translation": [20, 0, 0],
+                               "rotation": {"convention": "euler_xyz_extrinsic_deg", "angles": [0, 0, 30]}}},
+        "right": {"type": "cylinder", "radius": 15, "height": 100}
+      },
+      "verification": {
+        "cad_volume": 330411.5008234622,
+        "bbox": [[253.038475773, -55.980762114, -50.0], [386.961524227, 55.980762114, 50.0]]
+      }
+    },
+    {
+      "id": "rounded",
+      "name": "Куб 100 мм со срезанными углами: пересечение с шаром R60",
+      "parent": null,
+      "material": "lead",
+      "transform": {"translation": [0, -300, 0], "rotation": {"convention": "identity"}},
+      "shape": {
+        "type": "boolean", "op": "intersect",
+        "left": {"type": "box", "size": [100, 100, 100]},
+        "right": {"type": "sphere", "radius": 60}
+      },
+      "verification": {
+        "cad_volume": 797964.5340118074,
+        "bbox": [[-50.0, -350.0, -50.0], [50.0, -250.0, 50.0]]
+      }
+    }
+  ]
+}

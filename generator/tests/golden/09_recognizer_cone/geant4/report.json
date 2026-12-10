@@ -1,0 +1,59 @@
+{
+  "generator": {
+    "name": "mcscene",
+    "version": "0.1.0"
+  },
+  "target": "geant4",
+  "namespace": "scene_09_recognizer_cone",
+  "flags": {
+    "unsafe_skip_checks": false
+  },
+  "input": {
+    "file": "scene.json",
+    "sha256": "7a2160e18fa79f22af573f9363cd0cb439339fade432b42ac09ab14d1c75eb00",
+    "format_version": "0.1"
+  },
+  "world": {
+    "material": "world_air",
+    "half_size_mm": [
+      22.0,
+      22.0,
+      44.0
+    ],
+    "margin_percent": 10.0
+  },
+  "materials": [
+    {
+      "id": "world_air",
+      "geant4": "G4_AIR"
+    },
+    {
+      "id": "mat_G4_Br",
+      "geant4": "G4_Br"
+    }
+  ],
+  "bodies": [
+    {
+      "id": "Cone",
+      "volume": "Cone",
+      "mother": "world",
+      "material": "mat_G4_Br",
+      "cad_volume_mm3": 16755.16081914558,
+      "probes": 9
+    }
+  ],
+  "diagnostics": [
+    {
+      "level": "INFO",
+      "code": "I202",
+      "where": "materials/world_air",
+      "message": "только NIST-имя: для Geant4 хватит, для FLUKA/MCNP генератор возьмёт состав из базы NIST"
+    },
+    {
+      "level": "INFO",
+      "code": "I202",
+      "where": "materials/mat_G4_Br",
+      "message": "только NIST-имя: для Geant4 хватит, для FLUKA/MCNP генератор возьмёт состав из базы NIST"
+    }
+  ]
+}

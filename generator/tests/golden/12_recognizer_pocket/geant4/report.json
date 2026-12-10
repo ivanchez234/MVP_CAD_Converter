@@ -1,0 +1,78 @@
+{
+  "generator": {
+    "name": "mcscene",
+    "version": "0.1.0"
+  },
+  "target": "geant4",
+  "namespace": "scene_12_recognizer_pocket",
+  "flags": {
+    "unsafe_skip_checks": false
+  },
+  "input": {
+    "file": "scene.json",
+    "sha256": "036ceb785aac56cd328a1af364b59b4fd1cd53562e1eec190cf9d6118be6b118",
+    "format_version": "0.1"
+  },
+  "world": {
+    "material": "world_air",
+    "half_size_mm": [
+      88.8756902,
+      87.6781708,
+      30.8
+    ],
+    "margin_percent": 10.0
+  },
+  "materials": [
+    {
+      "id": "world_air",
+      "geant4": "G4_AIR"
+    },
+    {
+      "id": "mat_G4_Fe",
+      "geant4": "G4_Fe"
+    },
+    {
+      "id": "mat_G4_Be",
+      "geant4": "G4_Be"
+    }
+  ],
+  "bodies": [
+    {
+      "id": "Body",
+      "volume": "Body",
+      "mother": "world",
+      "material": "mat_G4_Fe",
+      "cad_volume_mm3": 74229.80473008867,
+      "probes": 8,
+      "voids": 8
+    },
+    {
+      "id": "Body001",
+      "volume": "Body001",
+      "mother": "world",
+      "material": "mat_G4_Be",
+      "cad_volume_mm3": 175253.54570525748,
+      "probes": 9
+    }
+  ],
+  "diagnostics": [
+    {
+      "level": "INFO",
+      "code": "I202",
+      "where": "materials/world_air",
+      "message": "только NIST-имя: для Geant4 хватит, для FLUKA/MCNP генератор возьмёт состав из базы NIST"
+    },
+    {
+      "level": "INFO",
+      "code": "I202",
+      "where": "materials/mat_G4_Fe",
+      "message": "только NIST-имя: для Geant4 хватит, для FLUKA/MCNP генератор возьмёт состав из базы NIST"
+    },
+    {
+      "level": "INFO",
+      "code": "I202",
+      "where": "materials/mat_G4_Be",
+      "message": "только NIST-имя: для Geant4 хватит, для FLUKA/MCNP генератор возьмёт состав из базы NIST"
+    }
+  ]
+}

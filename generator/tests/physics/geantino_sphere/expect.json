@@ -1,0 +1,62 @@
+{
+  "about": "Джеантино (без взаимодействий) летят по оси x через центр шара D: путь в шаре ровно 2R. Флюенс = N·2R/V, весь в бине энергии источника; энергии не теряется; шар Side в стороне — нули. Сетка hall (шаг 120 × 100 × 100 мм): в ячейках на пути флюенс = N·(путь в ячейке)/V ячейки, в остальных — нули. Эффективная доза (тестовая таблица, AP): коэффициент джеантино при 2 МэВ h = 4 пЗв·см² — у D N·2R/V·h, в ячейках сетки N·путь/V·h.",
+  "events": 1000,
+  "checks": [
+    {
+      "check": "fluence_through_center",
+      "detector": "D",
+      "particle": "all",
+      "chord_mm": 100,
+      "energy_MeV": 2
+    },
+    {
+      "check": "zero",
+      "detector": "D",
+      "quantity": "energy_deposit"
+    },
+    {
+      "check": "zero",
+      "detector": "D",
+      "quantity": "dose"
+    },
+    {
+      "check": "zero",
+      "detector": "Side"
+    },
+    {
+      "check": "grid_fluence_along_line",
+      "grid": "hall",
+      "particle": "all",
+      "start_mm": [
+        -250,
+        0,
+        0
+      ],
+      "axis": 0,
+      "energy_MeV": 2
+    },
+    {
+      "check": "effective_dose_through_center",
+      "detector": "D",
+      "particle": "all",
+      "source_particle": "geantino",
+      "chord_mm": 100,
+      "energy_MeV": 2,
+      "geometry": "AP"
+    },
+    {
+      "check": "grid_effective_dose_along_line",
+      "grid": "hall",
+      "particle": "all",
+      "source_particle": "geantino",
+      "start_mm": [
+        -250,
+        0,
+        0
+      ],
+      "axis": 0,
+      "energy_MeV": 2,
+      "geometry": "AP"
+    }
+  ]
+}

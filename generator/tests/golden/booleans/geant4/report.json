@@ -1,0 +1,115 @@
+{
+  "generator": {
+    "name": "mcscene",
+    "version": "0.1.0"
+  },
+  "target": "geant4",
+  "namespace": "booleans",
+  "flags": {
+    "unsafe_skip_checks": false
+  },
+  "input": {
+    "file": "booleans.json",
+    "sha256": "93b9f1677827ff544593756a23a116a4fd98499a55bf5be6f46b32f4bbc386e8",
+    "format_version": "0.1"
+  },
+  "world": {
+    "material": "air",
+    "half_size_mm": [
+      425.65767665,
+      432.631397208,
+      55.0
+    ],
+    "margin_percent": 10.0
+  },
+  "materials": [
+    {
+      "id": "air",
+      "geant4": "G4_AIR"
+    },
+    {
+      "id": "aluminium",
+      "geant4": "G4_Al"
+    },
+    {
+      "id": "iron",
+      "geant4": "G4_Fe"
+    },
+    {
+      "id": "copper",
+      "geant4": "G4_Cu"
+    },
+    {
+      "id": "lead",
+      "geant4": "G4_Pb"
+    }
+  ],
+  "bodies": [
+    {
+      "id": "lshape",
+      "volume": "lshape",
+      "mother": "world",
+      "material": "aluminium",
+      "cad_volume_mm3": 72000.0,
+      "probes": 24
+    },
+    {
+      "id": "block",
+      "volume": "block",
+      "mother": "world",
+      "material": "iron",
+      "cad_volume_mm3": 1748672.5877128164,
+      "probes": 15,
+      "voids": 14
+    },
+    {
+      "id": "post",
+      "volume": "post",
+      "mother": "world",
+      "material": "copper",
+      "cad_volume_mm3": 330411.5008234622,
+      "probes": 22
+    },
+    {
+      "id": "rounded",
+      "volume": "rounded",
+      "mother": "world",
+      "material": "lead",
+      "cad_volume_mm3": 797964.5340118074,
+      "probes": 14,
+      "voids": 8
+    }
+  ],
+  "diagnostics": [
+    {
+      "level": "INFO",
+      "code": "I202",
+      "where": "materials/air",
+      "message": "только NIST-имя: для Geant4 хватит, для FLUKA/MCNP генератор возьмёт состав из базы NIST"
+    },
+    {
+      "level": "INFO",
+      "code": "I202",
+      "where": "materials/aluminium",
+      "message": "только NIST-имя: для Geant4 хватит, для FLUKA/MCNP генератор возьмёт состав из базы NIST"
+    },
+    {
+      "level": "INFO",
+      "code": "I202",
+      "where": "materials/iron",
+      "message": "только NIST-имя: для Geant4 хватит, для FLUKA/MCNP генератор возьмёт состав из базы NIST"
+    },
+    {
+      "level": "INFO",
+      "code": "I202",
+      "where": "materials/copper",
+      "message": "только NIST-имя: для Geant4 хватит, для FLUKA/MCNP генератор возьмёт состав из базы NIST"
+    },
+    {
+      "level": "INFO",
+      "code": "I202",
+      "where": "materials/lead",
+      "message": "только NIST-имя: для Geant4 хватит, для FLUKA/MCNP генератор возьмёт состав из базы NIST"
+    }
+  ]
+}

@@ -1,0 +1,308 @@
+{
+  "bodies": [
+    {
+      "id": "Body",
+      "material": "mat___________",
+      "name": "Безымянный::Body",
+      "parent": null,
+      "shape": {
+        "left": {
+          "size": [
+            88.954628,
+            43.195263,
+            26.0
+          ],
+          "transform": {
+            "rotation": {
+              "convention": "matrix_active",
+              "matrix": [
+                [
+                  1.0,
+                  -0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  -0.0,
+                  0.0,
+                  1.0
+                ]
+              ]
+            },
+            "translation": [
+              4.832191000000002,
+              -2.761293499999999,
+              13.0
+            ]
+          },
+          "type": "box"
+        },
+        "op": "subtract",
+        "right": {
+          "height": 26.0,
+          "radius": 17.728719,
+          "transform": {
+            "rotation": {
+              "convention": "matrix_active",
+              "matrix": [
+                [
+                  1.0,
+                  -0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  -0.0,
+                  0.0,
+                  1.0
+                ]
+              ]
+            },
+            "translation": [
+              -0.0,
+              0.0,
+              13.0
+            ]
+          },
+          "type": "cylinder"
+        },
+        "type": "boolean"
+      },
+      "transform": {
+        "rotation": {
+          "convention": "matrix_active",
+          "matrix": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "verification": {
+        "bbox": [
+          [
+            -39.645123,
+            -24.358925,
+            0.0
+          ],
+          [
+            49.309505,
+            18.836338,
+            26.0
+          ]
+        ],
+        "cad_volume": 74229.80473008867
+      }
+    },
+    {
+      "extensions": {
+        "JINR_detector": {
+          "name": "R50",
+          "particles": [
+            "gamma",
+            "neutron"
+          ],
+          "quantities": [
+            "energy_deposit",
+            "dose",
+            "spectrum"
+          ],
+          "spectrum": {
+            "bins": 60,
+            "max_MeV": 1000.0,
+            "min_MeV": 1e-09,
+            "scale": "log"
+          }
+        }
+      },
+      "id": "Sphere",
+      "material": "world_air",
+      "name": "Безымянный::Sphere",
+      "parent": null,
+      "shape": {
+        "radius": 11.0,
+        "type": "sphere"
+      },
+      "transform": {
+        "rotation": {
+          "convention": "matrix_active",
+          "matrix": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "translation": [
+          0.0,
+          90.0,
+          0.0
+        ]
+      },
+      "verification": {
+        "bbox": [
+          [
+            -11.0,
+            79.0,
+            -11.0
+          ],
+          [
+            11.0,
+            101.0,
+            11.0
+          ]
+        ],
+        "cad_volume": 5575.279762570684
+      }
+    },
+    {
+      "extensions": {
+        "JINR_detector": {
+          "name": "R30",
+          "particles": [
+            "all"
+          ],
+          "quantities": [
+            "dose"
+          ]
+        }
+      },
+      "id": "Sphere001",
+      "material": "mat_G4_WATER",
+      "name": "Безымянный::Sphere001",
+      "parent": null,
+      "shape": {
+        "radius": 11.0,
+        "type": "sphere"
+      },
+      "transform": {
+        "rotation": {
+          "convention": "matrix_active",
+          "matrix": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "translation": [
+          -0.0,
+          -90.0,
+          -0.0
+        ]
+      },
+      "verification": {
+        "bbox": [
+          [
+            -11.0,
+            -101.0,
+            -11.0
+          ],
+          [
+            11.0,
+            -79.0,
+            11.0
+          ]
+        ],
+        "cad_volume": 5575.279762570684
+      }
+    }
+  ],
+  "extensions_used": [
+    "JINR_detector"
+  ],
+  "format": "jinr-mc-scene",
+  "format_version": "0.1",
+  "materials": [
+    {
+      "id": "world_air",
+      "name": "Воздух",
+      "nist": "G4_AIR"
+    },
+    {
+      "composition": {
+        "basis": "atom",
+        "components": [
+          {
+            "element": "H",
+            "fraction": 0.6666666666666666
+          },
+          {
+            "element": "O",
+            "fraction": 0.3333333333333333
+          }
+        ]
+      },
+      "density": 1.0,
+      "id": "mat___________",
+      "name": "чтото",
+      "state": "liquid"
+    },
+    {
+      "id": "mat_G4_WATER",
+      "name": "Вода",
+      "nist": "G4_WATER"
+    }
+  ],
+  "min_reader_version": "0.1",
+  "source": {
+    "tool": "CADGeometryConverter-recognizer",
+    "tool_version": "0.2.0"
+  },
+  "units": {
+    "angle": "deg",
+    "density": "g/cm3",
+    "length": "mm"
+  },
+  "world": {
+    "margin_percent": 10,
+    "material": "world_air"
+  }
+}

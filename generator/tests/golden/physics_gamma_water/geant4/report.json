@@ -1,0 +1,120 @@
+{
+  "generator": {
+    "name": "mcscene",
+    "version": "0.1.0"
+  },
+  "target": "geant4",
+  "namespace": "gamma_water",
+  "flags": {
+    "unsafe_skip_checks": false
+  },
+  "input": {
+    "file": "scene.json",
+    "sha256": "1514e75b2d9b0c44856b8a9f862edc666f1b2c948102641e0df87941070cd2c1",
+    "format_version": "0.1"
+  },
+  "world": {
+    "material": "vacuum",
+    "half_size_mm": [
+      351.0,
+      251.0,
+      251.0
+    ],
+    "margin_percent": 10.0
+  },
+  "materials": [
+    {
+      "id": "vacuum",
+      "geant4": "G4_Galactic"
+    },
+    {
+      "id": "water",
+      "geant4": "water"
+    }
+  ],
+  "detectors": [
+    {
+      "name": "W",
+      "body": "W",
+      "volume": "W",
+      "counters": [
+        "edep_all",
+        "edep_gamma",
+        "edep_e-",
+        "edep_neutron",
+        "dose_all",
+        "dose_gamma",
+        "dose_e-",
+        "dose_neutron",
+        "spectrum_all",
+        "spectrum_gamma",
+        "spectrum_e-",
+        "spectrum_neutron",
+        "edose_all",
+        "edose_gamma",
+        "edose_e-",
+        "edose_neutron"
+      ],
+      "spectrum": {
+        "min_MeV": 0.01,
+        "max_MeV": 10.0,
+        "bins": 25,
+        "scale": "log"
+      }
+    }
+  ],
+  "source_commands": 7,
+  "grids": [
+    {
+      "name": "hall",
+      "n": [
+        7,
+        5,
+        5
+      ],
+      "step_mm": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "center_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quantities": 1
+    }
+  ],
+  "bodies": [
+    {
+      "id": "Room",
+      "volume": "Room",
+      "mother": "world",
+      "material": "vacuum",
+      "cad_volume_mm3": 96000000.0,
+      "probes": 14
+    },
+    {
+      "id": "W",
+      "volume": "W",
+      "mother": "Room",
+      "material": "water",
+      "cad_volume_mm3": 523598.7755982988,
+      "probes": 7
+    }
+  ],
+  "diagnostics": [
+    {
+      "level": "INFO",
+      "code": "I202",
+      "where": "materials/vacuum",
+      "message": "только NIST-имя: для Geant4 хватит, для FLUKA/MCNP генератор возьмёт состав из базы NIST"
+    },
+    {
+      "level": "INFO",
+      "code": "I420",
+      "where": "world",
+      "message": "мир расширен под сетку hall: полуразмеры 351 × 251 × 251 мм (по телам было 330 × 220 × 220)"
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "bodies": [
+    {
+      "id": "Cylinder",
+      "material": "mat_G4_At",
+      "name": "Cylinder::Cylinder",
+      "parent": null,
+      "shape": {
+        "height": 50.0,
+        "radius": 15.0,
+        "type": "cylinder"
+      },
+      "transform": {
+        "rotation": {
+          "convention": "matrix_active",
+          "matrix": [
+            [
+              1.0,
+              0.0,
+              -0.0
+            ],
+            [
+              0.0,
+              -1.0,
+              -0.0
+            ],
+            [
+              0.0,
+              0.0,
+              -1.0
+            ]
+          ]
+        },
+        "translation": [
+          0.0,
+          -0.0,
+          25.0
+        ]
+      },
+      "verification": {
+        "bbox": [
+          [
+            -15.0,
+            -15.0,
+            0.0
+          ],
+          [
+            15.0,
+            15.0,
+            50.0
+          ]
+        ],
+        "cad_volume": 35342.917352885204
+      }
+    }
+  ],
+  "format": "jinr-mc-scene",
+  "format_version": "0.1",
+  "materials": [
+    {
+      "id": "world_air",
+      "nist": "G4_AIR"
+    },
+    {
+      "id": "mat_G4_At",
+      "nist": "G4_At"
+    }
+  ],
+  "min_reader_version": "0.1",
+  "source": {
+    "tool": "CADGeometryConverter-recognizer",
+    "tool_version": "0.1.0"
+  },
+  "units": {
+    "angle": "deg",
+    "density": "g/cm3",
+    "length": "mm"
+  },
+  "world": {
+    "margin_percent": 10,
+    "material": "world_air"
+  }
+}

@@ -1,0 +1,92 @@
+{#- Геометрия сцены для Geant4: материалы, мир и по функции на каждое тело.
+    Данные готовит Geant4Backend.context() в backend.py; как записывается каждая фигура — в _solids.j2. -#}
+{% import "_common.j2" as common with context %}
+{% import "_solids.j2" as solids %}
+{{ common.header() }}
+
+#include "GeneratedDetectorConstruction.hh"
+#include "GeneratedScoring.hh"
+
+{% for kind in solid_kinds %}
+#include "{{ solids.HEADERS[kind] }}"
+{% endfor %}
+#include "G4LogicalVolume.hh"
+#include "G4MultiFunctionalDetector.hh"
+#include "G4PVPlacement.hh"
+#include "G4SystemOfUnits.hh"
+#include "G4ThreeVector.hh"
+
+#include "g4scene/Materials.hh"
+#include "g4scene/Transform.hh"
+
+namespace {{ plan.namespace }} {
+
+G4VPhysicalVolume* GeneratedDetectorConstruction::Construct() {
+  BuildMaterials();
+  ConfigureMaterials();                   // хук для user/
+  G4VPhysicalVolume* world = BuildWorld();
+{% for b in bodies %}
+  {{ b.func }}();
+{% endfor %}
+  PostConstruct(LV("world"));             // хук для user/
+  return world;
+}
+
+void GeneratedDetectorConstruction::BuildMaterials() {
+{% filter align_comments %}
+{% for m in materials if not m.custom %}
+  fReg.AddMaterial({{ m.id|cpp_str }}, g4scene::Nist({{ m.nist|cpp_str }}));  // {{ m.comment }}
+{% endfor %}
+{% endfilter %}
+{% for m in custom_materials %}
+  // {{ m.note|comment }}
+  fReg.AddMaterial({{ m.id|cpp_str }}, g4scene::Custom({{ m.g4_name|cpp_str }}, {{ m.density|num }}*g/cm3, {{ m.state }}, g4scene::{{ m.basis }}, {
+{% for row in m.rows %}
+      {{ row }}
+{% endfor %}
+  }{% if m.temperature is not none %}, {{ m.temperature|num }}*kelvin{% endif %}));
+{% endfor %}
+}
+
+// Детекторы: таблица kScoring в GeneratedScoring.hh. В многопоточном Geant4 этот метод
+// вызывается в каждом рабочем потоке.
+void GeneratedDetectorConstruction::ConstructSDandField() {
+{% for d in detectors %}
+  // {{ d.title|comment }}: {{ d.summary|comment }}
+  SetSensitiveDetector(LV({{ d.volume|cpp_str }}), g4scene::MakeDetector(kScoring[{{ loop.index0 }}]));
+{% endfor %}
+  ConfigureSD();                          // хук для user/
+}
+
+G4VPhysicalVolume* GeneratedDetectorConstruction::BuildWorld() {
+  // мир: тела занимают [{{ world.extent[0]|map("num")|join(", ") }}]..[{{ world.extent[1]|map("num")|join(", ") }}] мм, запас {{ world.margin_percent|num }} %{{ "; " ~ world.note if world.note }}
+  auto* solid = new G4Box("world", {{ world.half_size|map("mm")|join(", ") }});
+  auto* lv = new G4LogicalVolume(solid, Mat({{ world.material|cpp_str }}), "world");
+  fReg.AddVolume("world", lv);
+  return new G4PVPlacement(nullptr, G4ThreeVector(), lv, "world", nullptr, false, 0);
+}
+{% for b in bodies %}
+
+// {{ b.title|comment }}
+void GeneratedDetectorConstruction::{{ b.func }}() {
+{% for st in b.steps %}
+  // {{ solids[st.solid.kind ~ "_note"](st.solid) }}
+  auto* {{ st.var }} = {{ solids[st.solid.kind](st.solid) }};
+{% endfor %}
+  // {{ solids[b.solid.kind ~ "_note"](b.solid) }}
+  auto* solid = {{ solids[b.solid.kind](b.solid) }};
+  auto* lv = new G4LogicalVolume(solid, Mat({{ b.material_id|cpp_str }}), {{ b.volume|cpp_str }});
+  fReg.AddVolume({{ b.volume|cpp_str }}, lv);
+{% if b.rotated %}
+  // поворот «тело -> родитель», {{ b.rotation_note }}
+  // оси тела в системе родителя (столбцы матрицы): {{ b.axes_note }}
+  {# indent=47: строки матрицы встают под первую, после «  const g4scene::Mat3 rotation = g4scene::Rows(» #}
+  const g4scene::Mat3 rotation = g4scene::Rows({{ b.matrix|mat3_rows(indent=47) }});
+{% endif %}
+  // центр тела в системе родителя «{{ b.mother }}»
+  g4scene::Place(lv, LV({{ b.mother|cpp_str }}), {{ b.volume|cpp_str }},
+                 g4scene::Transform({{ "rotation" if b.rotated else "g4scene::kIdentity" }}, {{ b.translation|vec_mm }}));
+}
+{% endfor %}
+
+}  // namespace {{ plan.namespace }}

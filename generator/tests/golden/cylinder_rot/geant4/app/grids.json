@@ -1,0 +1,6 @@
+{
+ "generator": "mcscene 0.1.0",
+ "scene": "cylinder_rot.json",
+ "order": "x*ny*nz + y*nz + z",
+ "grids": []
+}

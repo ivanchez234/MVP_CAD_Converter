@@ -1,0 +1,66 @@
+{#- Как каждая фигура записывается в C++ Geant4.
+
+    Числа уже посчитаны в Python (solids.py: половины размеров, углы),
+    здесь только запись. На каждую фигуру — два макроса с именем её вида (solid.kind):
+        <вид>_note(s) — текст комментария над фигурой;
+        <вид>(s)      — выражение, которое создаёт solid.
+    И строчка в HEADERS: какой заголовок Geant4 подключить.
+    Новая фигура (этап 3) = два макроса + строчка в HEADERS + её данные в Python.
+    Булево тело (этап 4) печатается шагами: операнды — теми же макросами, потом операции. -#}
+
+{% set HEADERS = {
+    "box": "G4Box.hh",
+    "tubs": "G4Tubs.hh",
+    "cons": "G4Cons.hh",
+    "orb": "G4Orb.hh",
+    "sphere": "G4Sphere.hh",
+    "torus": "G4Torus.hh",
+    "displaced": "G4DisplacedSolid.hh",
+    "union": "G4UnionSolid.hh",
+    "subtraction": "G4SubtractionSolid.hh",
+    "intersection": "G4IntersectionSolid.hh",
+} %}
+
+{#- Коробка. G4Box берёт половины размеров по x, y, z. -#}
+{% macro box_note(s) %}коробка {{ s.size|sizes }} мм (G4Box берёт половины){% endmacro %}
+{% macro box(s) %}new G4Box({{ s.name|cpp_str }}, {{ s.half|map("mm")|join(", ") }}){% endmacro %}
+
+{#- Цилиндр и труба. G4Tubs берёт радиусы как есть и половину высоты; полный круг — от 0 до 360°. -#}
+{% macro tubs_note(s) %}{% if s.rmin %}труба R {{ s.rmax|num }} / {{ s.rmin|num }}{% else %}цилиндр R {{ s.rmax|num }}{% endif %}, высота {{ s.height|num }} мм (G4Tubs берёт половину высоты){% endmacro %}
+{% macro tubs(s) %}new G4Tubs({{ s.name|cpp_str }}, {{ s.rmin|mm }}, {{ s.rmax|mm }}, {{ s.half_z|mm }}, 0*deg, 360*deg){% endmacro %}
+
+{#- Конус. G4Cons берёт сначала радиусы низа (z = -H/2: внутренний, внешний), потом верха (z = +H/2),
+    потом половину высоты; полный круг — от 0 до 360°. -#}
+{% macro cons_note(s) %}{% if s.rmin_bottom or s.rmin_top %}полый конус: низ R {{ s.rmax_bottom|num }} / {{ s.rmin_bottom|num }}, верх R {{ s.rmax_top|num }} / {{ s.rmin_top|num }}{% else %}конус: низ R {{ s.rmax_bottom|num }}, верх R {{ s.rmax_top|num }}{% endif %}, высота {{ s.height|num }} мм (G4Cons: сначала низ при z = −H/2, берёт половину высоты){% endmacro %}
+{% macro cons(s) %}new G4Cons({{ s.name|cpp_str }}, {{ s.rmin_bottom|mm }}, {{ s.rmax_bottom|mm }}, {{ s.rmin_top|mm }}, {{ s.rmax_top|mm }}, {{ s.half_z|mm }}, 0*deg, 360*deg){% endmacro %}
+
+{#- Шар. Сплошной — G4Orb (только радиус), полый — G4Sphere: радиусы и полный круг по обоим углам. -#}
+{% macro orb_note(s) %}шар R {{ s.radius|num }} мм (G4Orb){% endmacro %}
+{% macro orb(s) %}new G4Orb({{ s.name|cpp_str }}, {{ s.radius|mm }}){% endmacro %}
+{% macro sphere_note(s) %}полый шар R {{ s.rmax|num }} / {{ s.rmin|num }} мм (G4Sphere, полный по обоим углам){% endmacro %}
+{% macro sphere(s) %}new G4Sphere({{ s.name|cpp_str }}, {{ s.rmin|mm }}, {{ s.rmax|mm }}, 0*deg, 360*deg, 0*deg, 180*deg){% endmacro %}
+
+{#- Тор. G4Torus берёт радиусы трубки (внутренний, внешний), потом радиус от оси до центра трубки; полный круг. -#}
+{% macro torus_note(s) %}тор R {{ s.rtor|num }}, трубка r {{ s.rmax|num }} мм (G4Torus: сначала радиусы трубки, потом R){% endmacro %}
+{% macro torus(s) %}new G4Torus({{ s.name|cpp_str }}, {{ s.rmin|mm }}, {{ s.rmax|mm }}, {{ s.rtor|mm }}, 0*deg, 360*deg){% endmacro %}
+
+{#- Булевы операции. Правый операнд Geant4 ставит в систему левого через G4Transform3D
+    (g4scene::Transform — тот же «активный» поворот, что у Place). Левый операнд со своим
+    transform сначала сдвигается G4DisplacedSolid. Если поворота и сдвига нет — без Transform.
+    «{%+ else %}» не срезает пробелы перед собой: так строка с G4ThreeVector встаёт под Rows. -#}
+{% macro transform_of(at) %}g4scene::Transform({% if at.rotated %}g4scene::Rows({{ at.matrix|mat3_rows(indent=39) }}),
+                         {%+ else %}g4scene::kIdentity, {% endif %}{{ at.translation|vec_mm }}){% endmacro %}
+{% macro at_note(at) %}{% if at.rotated %}оси {{ at.matrix|axes }}; {% endif %}центр ({{ at.translation|map("num")|join(", ") }}) мм{% endmacro %}
+{% macro operands(s) %}{{ s.name|cpp_str }}, {{ s.left }}, {{ s.right }}{% if s.at.placed %},
+      {{ transform_of(s.at) }}{% endif %}{% endmacro %}
+{% macro right_note(s) %}{% if s.at.placed %}; правый — в системе левого: {{ at_note(s.at) }}{% endif %}{% endmacro %}
+
+{% macro displaced_note(s) %}левый операнд {{ s.solid_name }} ставится в систему «{{ s.frame }}»: {{ at_note(s.at) }} (G4DisplacedSolid){% endmacro %}
+{% macro displaced(s) %}new G4DisplacedSolid({{ s.name|cpp_str }}, {{ s.solid }},
+      {{ transform_of(s.at) }}){% endmacro %}
+{% macro union_note(s) %}объединение: {{ s.left_name }} + {{ s.right_name }}{{ right_note(s) }}{% endmacro %}
+{% macro union(s) %}new G4UnionSolid({{ operands(s) }}){% endmacro %}
+{% macro subtraction_note(s) %}вычитание: {{ s.left_name }} минус {{ s.right_name }}{{ right_note(s) }}{% endmacro %}
+{% macro subtraction(s) %}new G4SubtractionSolid({{ operands(s) }}){% endmacro %}
+{% macro intersection_note(s) %}пересечение: {{ s.left_name }} и {{ s.right_name }}{{ right_note(s) }}{% endmacro %}
+{% macro intersection(s) %}new G4IntersectionSolid({{ operands(s) }}){% endmacro %}

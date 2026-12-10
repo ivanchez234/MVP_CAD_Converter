@@ -1,0 +1,11 @@
+[requires]
+opencascade/7.9.1
+nlohmann_json/3.12.0
+
+[generators]
+CMakeDeps
+CMakeToolchain
+VirtualRunEnv
+
+[options]
+*:shared=True
