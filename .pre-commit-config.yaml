@@ -1,0 +1,28 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: check-merge-conflict
+      - id: check-yaml
+      - id: check-toml
+      - id: check-json
+        exclude: ^(generator/tests/golden/|recognizer/standard/schema/)
+      - id: end-of-file-fixer
+        exclude: ^(generator/tests/golden/|recognizer/third_party/)
+      - id: trailing-whitespace
+        exclude: ^(generator/tests/golden/|recognizer/third_party/)
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.11.7
+    hooks:
+      - id: ruff
+        args: ["--fix"]
+        files: ^(tests/|generator/python/mcscene/|generator/tools/)
+      - id: ruff-format
+        files: ^(tests/|generator/python/mcscene/|generator/tools/)
+
+  - repo: https://github.com/pre-commit/mirrors-clang-format
+    rev: v20.1.0
+    hooks:
+      - id: clang-format
+        files: ^(generator/cpp/|recognizer/(include|src|main\.cpp))

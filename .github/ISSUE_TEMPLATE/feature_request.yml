@@ -1,0 +1,41 @@
+name: Feature request
+description: Suggest an improvement
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - FreeCAD workbench / export
+        - Recognizer (OpenCASCADE/GEOUNED)
+        - Generator (mcscene / Geant4 output)
+        - Contracts / schema / validation
+        - Documentation / CI
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What problem should this solve?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: What would you like to see?
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives / notes
+      description: Any alternatives, constraints, or related files.
+    validations:
+      required: false

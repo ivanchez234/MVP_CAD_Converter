@@ -1,0 +1,24 @@
+target-version = "py311"
+line-length = 100
+extend-exclude = [
+  "build",
+  "generator/out",
+  "generator/tests/golden",
+  "recognizer/third_party",
+  "recognizer/build",
+  ".venv",
+  ".venv311",
+]
+
+[lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = [
+  "E501", # line length handled pragmatically for legacy/docs-heavy code
+]
+
+[lint.per-file-ignores]
+"generator/tests/**" = ["B011"]
+"recognizer/**" = ["E", "F", "I", "B", "UP"]
+
+[format]
+quote-style = "preserve"

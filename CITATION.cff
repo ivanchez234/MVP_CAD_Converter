@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using this metadata."
+title: "CADGeometryConverter"
+type: software
+version: "0.1.0"
+date-released: "2026-12-11"
+license: MIT
+authors:
+  - given-names: Ivan
+    family-names: Lukyanov
+    email: iukuanovivan@gmail.com
+  - given-names: Nikita
+abstract: >-
+  CADGeometryConverter is a FreeCAD workbench that exports CAD geometry,
+  materials, particle source settings, and detector configuration into a
+  standalone C++/CMake Geant4 project via an OpenCASCADE/GEOUNED recognizer
+  and the mcscene generator.
+keywords:
+  - FreeCAD
+  - Geant4
+  - CAD
+  - geometry
+  - Monte Carlo
+  - C++
+  - Python
