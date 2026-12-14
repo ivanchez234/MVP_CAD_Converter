@@ -73,6 +73,16 @@ def _atomic_json(data, filename):
             os.remove(name)
 
 
+def _write_export_report(filename, payload):
+    report = dict(payload)
+    report.setdefault("format", "mvp-cad-converter-export-report")
+    report.setdefault("version", 1)
+    report.setdefault("generated_at", time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
+    path = filename.parent / "export_report.json"
+    _atomic_json(report, path)
+    return path
+
+
 def _reset_output(filename):
     """Clear generated output only; never recursively clear an arbitrary parent."""
     parent = filename.parent
@@ -536,9 +546,28 @@ def _export_geometry(objects, filename):
     # Publish the manifest only after every referenced BREP has been written.
     _checkpoint(filename, "WRITE_JSON_BEGIN")
     _atomic_json(data, filename)
+    elapsed = time.perf_counter() - started
+    report = {
+        "status": "ok",
+        "input_format": EXPORT_FORMAT,
+        "manifest": str(filename),
+        "parts": len(data["objects"]),
+        "brep_files": len(exporter.geometries),
+        "warnings": exporter.warnings,
+        "warnings_count": len(exporter.warnings),
+        "new_brep_files": exporter.new_files,
+        "reused_brep_files": exporter.reused_files,
+        "seconds": round(elapsed, 6),
+    }
+    try:
+        report_path = _write_export_report(filename, report)
+        _checkpoint(filename, "WRITE_REPORT " + str(report_path))
+    except Exception as exc:
+        exporter.warn(roots[0], "Cannot write export_report.json: " + str(exc))
+        # keep export successful; manifest is already published
     _checkpoint(filename, "EXPORT_OK parts=%d brep=%d warnings=%d new=%d reused=%d seconds=%.6f"
                 % (len(data["objects"]), len(exporter.geometries), len(exporter.warnings),
-                   exporter.new_files, exporter.reused_files, time.perf_counter() - started))
+                   exporter.new_files, exporter.reused_files, elapsed))
     return data
 
 
@@ -560,6 +589,16 @@ def export_geometry(objects, filename=None):
         return _export_geometry(objects, filename)
     except Exception as exc:
         _checkpoint(filename, "EXPORT_FAILED " + str(exc))
+        try:
+            _write_export_report(filename, {
+                "status": "error",
+                "input_format": EXPORT_FORMAT,
+                "manifest": str(filename),
+                "error": str(exc),
+                "error_type": type(exc).__name__,
+            })
+        except Exception:
+            pass
         raise
 
 

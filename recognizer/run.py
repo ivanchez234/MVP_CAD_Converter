@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Run the native recognizer and publish only a validated standard scene."""
 import argparse
+import json
 import os
 import re
 import shutil
+import time
 from pathlib import Path
 import subprocess
 import sys
@@ -93,6 +95,9 @@ def main():
     parser.add_argument("--freecad-python", default="", help="FreeCAD Python executable or official Linux AppImage for GEOUNED")
     parser.add_argument("--no-geouned", action="store_true", help="Disable GEOUNED decomposition fallback")
     parser.add_argument("--decomposition-timeout", type=float, default=300, help="GEOUNED worker timeout in seconds")
+    parser.add_argument("--dry-run", action="store_true", help="Validate inputs/build checks and print plan without running")
+    parser.add_argument("--strict", action="store_true", help="Enable strict validation where supported")
+    parser.add_argument("--report", type=Path, help="Write JSON report file")
     args = parser.parse_args()
     if not 0 < args.decomposition_timeout < float('inf'):
         parser.error("--decomposition-timeout must be finite and positive")
@@ -104,8 +109,57 @@ def main():
     if os.name == "nt" and not executable.is_file():
         executable = package / "build/Release/recognizer.exe"
     environment = package / ("build/conanrun.bat" if os.name == "nt" else "build/conanrun.sh")
+
+    report = {
+        "format": "mvp-cad-converter-run-report",
+        "version": 1,
+        "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "input": str(source),
+        "output": str(output),
+        "recognizer": str(executable),
+        "environment": str(environment),
+        "strict": bool(args.strict),
+        "dry_run": bool(args.dry_run),
+        "generate_dir": str(args.generate_dir.resolve()) if args.generate_dir else None,
+        "status": "planned" if args.dry_run else "running",
+    }
+
+    def write_report(status, **extra):
+        payload = dict(report)
+        payload["status"] = status
+        payload.update(extra)
+        if args.report:
+            args.report.parent.mkdir(parents=True, exist_ok=True)
+            args.report.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        return payload
+
+    if args.dry_run:
+        issues = []
+        if not source.is_file():
+            issues.append(f"Input not found: {source}")
+        if not executable.is_file():
+            issues.append(f"Recognizer binary not found: {executable}")
+        if not environment.is_file():
+            issues.append(f"Runtime environment not found: {environment}")
+        if args.generate_dir and not shutil.which(str(Path(args.mcscene).expanduser())) and not (addon / 'generator' / 'python' / 'mcscene' / '__main__.py').is_file():
+            issues.append(f"mcscene not found: {args.mcscene}")
+        status = "dry-run-error" if issues else "dry-run-ok"
+        write_report(status, issues=issues)
+        if issues:
+            for issue in issues:
+                print(issue, file=sys.stderr)
+            return 1
+        print("DRY RUN OK")
+        print(f"Input: {source}")
+        print(f"Output: {output}")
+        print(f"Recognizer: {executable}")
+        if args.generate_dir:
+            print(f"Generate dir: {args.generate_dir.resolve()}")
+        return 0
+
     if not executable.is_file() or not environment.is_file():
         print("Recognizer is not built. See recognizer/README.md.", file=sys.stderr)
+        write_report("error", error="recognizer_not_built")
         return 1
     fd, name = tempfile.mkstemp(prefix=".geant4-scene-", suffix=".json", dir=output.parent)
     os.close(fd)
@@ -136,14 +190,17 @@ def main():
             if result.returncode == 3:
                 print("GEOUNED разбил форму, но часть не представляется поддерживаемыми примитивами. Меши отключены.", file=sys.stderr)
         if result.returncode:
-            print(result.stderr or result.stdout or f"Recognizer exited with code {result.returncode}",
-                  file=sys.stderr, end="\n")
+            message = result.stderr or result.stdout or f"Recognizer exited with code {result.returncode}"
+            print(message, file=sys.stderr, end="\n")
+            write_report("error", error="recognizer_failed", returncode=result.returncode, stderr=result.stderr, stdout=result.stdout)
             return result.returncode if result.returncode > 0 else 1
-        validation = subprocess.run(
-            [sys.executable, str(package / "standard/validate.py"), str(candidate)],
-            capture_output=True, text=True)
+        validate_cmd = [sys.executable, str(package / "standard/validate.py"), str(candidate)]
+        if args.strict:
+            validate_cmd.append('--strict')
+        validation = subprocess.run(validate_cmd, capture_output=True, text=True)
         if validation.returncode:
             print(validation.stdout + validation.stderr, file=sys.stderr)
+            write_report("error", error="validation_failed", validation_stdout=validation.stdout, validation_stderr=validation.stderr)
             return validation.returncode
         if validation.stdout:
             print(validation.stdout, end="")
@@ -151,9 +208,14 @@ def main():
         print(f"JSON jinr-mc-scene 0.1: {output}\nValidation: OK", flush=True)
         if args.generate_dir:
             generate_project(args.mcscene, output, args.generate_dir.resolve())
+        write_report("ok", validation_stdout=validation.stdout)
         return 0
     except (OSError, subprocess.SubprocessError) as error:
         print(f"Recognizer failed: {error}", file=sys.stderr)
+        try:
+            write_report("error", error=str(error), error_type=type(error).__name__)
+        except Exception:
+            pass
         return 1
     finally:
         candidate.unlink(missing_ok=True)
