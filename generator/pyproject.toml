@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mcscene"
-version = "0.1.0"
+version = "0.1.1"
 description = "Генератор моделей Монте-Карло (Geant4, ...) из сцены jinr-mc-scene"
 requires-python = ">=3.11"
 # во время работы — только Jinja2 (чистый Python): mcscene можно положить папкой в аддон FreeCAD

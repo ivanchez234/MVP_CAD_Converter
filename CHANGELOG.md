@@ -7,10 +7,18 @@ and the project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-14
+
 ### Added
-- Repository metadata: `LICENSE`, `AUTHORS.md`, `CHANGELOG.md`.
-- Bilingual (Russian/English) project README.
-- Root smoke tests for repository structure and data files.
+- User guides (EN/RU) describing supported bodies, boolean operations, mesh fallback, materials, detectors, and run workflow.
+- Installation instructions: how to open FreeCAD Python console, create `Mod` folder if missing, and configure Conan/CMake paths (auto-detect and manual).
+
+### Changed
+- Updated `CITATION.cff` authors and release metadata.
+- Improved README installation/documentation sections.
+
+### Fixed
+- Ruff formatting for repository smoke test.
 
 ## [0.1.0] - 2026-12-11
 
