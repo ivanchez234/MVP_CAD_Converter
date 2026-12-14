@@ -35,8 +35,8 @@ FreeCAD → BREP → OpenCASCADE / GEOUNED → JSON → mcscene → Geant4
 
 ### Установка аддона
 
-1. Скопируйте папку `CADGeometryConverter` в каталог `Mod` FreeCAD.
-   Путь можно узнать в консоли Python FreeCAD:
+1. Скопируйте папку `CADGeometryConverter` в каталог `Mod` FreeCAD (создайте папку `Mod`, если её нет).
+   Открыть консоль Python в FreeCAD: **Вид -> Панели -> Консоль Python**. Затем выполните:
 
    ```python
    print(App.getUserAppDataDir() + "Mod")
@@ -45,6 +45,32 @@ FreeCAD → BREP → OpenCASCADE / GEOUNED → JSON → mcscene → Geant4
 2. Перезапустите FreeCAD и выберите верстак **CADGeometryConverter**.
 3. Нажмите **Собрать распознаватель** → **Собрать** (OpenCASCADE и зависимости подтянутся через Conan).
 
+
+   **Пути к Conan / CMake**
+   - Автоматически: если `conan` и `cmake` доступны в `PATH` на момент запуска FreeCAD, диалог сборки подставит их сам.
+   - Вручную: откройте **Собрать recognizer**, укажите полные пути в полях `Conan` / `CMake` (или кнопка **Обзор...**). Выбранные пути сохраняются.
+
+   Как узнать пути вручную:
+
+   ```bash
+   # Linux / macOS
+   which conan
+   which cmake
+   # пример:
+   # /home/user/.local/bin/conan
+   # /usr/bin/cmake
+   ```
+
+   ```powershell
+   # Windows (PowerShell)
+   where.exe conan
+   where.exe cmake
+   # пример:
+   # C:\Users\user\AppData\Local\Programs\Python\Python311\Scripts\conan.exe
+   # C:\Program Files\CMake\bin\cmake.exe
+   ```
+
+   Если автоопределение не сработало, вставьте полный путь к исполняемому файлу в диалог, например `C:\Program Files\CMake\bin\cmake.exe` и `C:\Users\user\AppData\Local\Programs\Python\Python311\Scripts\conan.exe`.
 ### Экспорт модели
 
 1. Откройте модель и выделите тела или группы.
@@ -107,8 +133,8 @@ FreeCAD → BREP → OpenCASCADE / GEOUNED → JSON → mcscene → Geant4
 
 ### Install the add-on
 
-1. Copy the `CADGeometryConverter` folder into the FreeCAD `Mod` directory.
-   You can find it from the FreeCAD Python console:
+1. Copy the `CADGeometryConverter` folder into the FreeCAD `Mod` directory (create the `Mod` folder if it does not exist).
+   You can find it from the FreeCAD Python console (open it in FreeCAD: **View -> Panels -> Python console**):
 
    ```python
    print(App.getUserAppDataDir() + "Mod")
@@ -116,6 +142,32 @@ FreeCAD → BREP → OpenCASCADE / GEOUNED → JSON → mcscene → Geant4
 
 2. Restart FreeCAD and select the **CADGeometryConverter** workbench.
 3. Click **Build recognizer** → **Build** (OpenCASCADE dependencies are fetched via Conan).
+
+   **Conan / CMake paths**
+   - Auto-detect: if `conan` and `cmake` are available in your `PATH` when FreeCAD starts, the Build dialog pre-fills them automatically.
+   - Manual: open **Build recognizer**, paste full paths into the `Conan` / `CMake` fields (or use **Browse...**). The selected paths are saved for the next run.
+
+   How to find paths manually:
+
+   ```bash
+   # Linux / macOS
+   which conan
+   which cmake
+   # example:
+   # /home/user/.local/bin/conan
+   # /usr/bin/cmake
+   ```
+
+   ```powershell
+   # Windows (PowerShell)
+   where.exe conan
+   where.exe cmake
+   # example:
+   # C:\Users\user\AppData\Local\Programs\Python\Python311\Scripts\conan.exe
+   # C:\Program Files\CMake\bin\cmake.exe
+   ```
+
+   If auto-detect does not work, paste the full executable path into the dialog, e.g. `C:\Program Files\CMake\bin\cmake.exe` and `C:\Users\user\AppData\Local\Programs\Python\Python311\Scripts\conan.exe`.
 
 ### Export a model
 
@@ -153,6 +205,8 @@ cd geant4/build
 
 ## Documentation / Документация
 
+- [User guide (EN)](docs/USER_GUIDE_EN.md)
+- [Руководство пользователя (RU)](docs/USER_GUIDE_RU.md)
 - [Generator / Генератор](generator/README.md)
 - [Recognizer / Распознаватель](recognizer/README.md)
 - [Materials & detectors / Материалы и детекторы](GEANT4_METADATA.md)

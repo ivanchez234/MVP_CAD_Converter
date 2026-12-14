@@ -6,6 +6,11 @@ version: "0.1.0"
 date-released: "2026-12-11"
 license: MIT
 authors:
+  - given-names: Konstantin
+    family-names: Chizhov
+    email: kchizhov@jinr.ru
+  - given-names: Artem
+    family-names: Bely
   - given-names: Ivan
     family-names: Lukyanov
     email: iukuanovivan@gmail.com
