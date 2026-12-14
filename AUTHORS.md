@@ -1,7 +1,7 @@
 # Authors / Авторы
 
 ## Core contributors / Основные участники
-- Konstantin Chizhov
+- Konstantin Chizhov ([@Radiationsafety](https://github.com/Radiationsafety), kchizhov@jinr.ru)
 - Artem Bely
 - Ivan Lukyanov ([@ivanchez234](https://github.com/ivanchez234), iukuanovivan@gmail.com) — Geant4 generator module (`generator/`, `mcscene`).
 - Nikita — FreeCAD recognizer / input module (`recognizer/`).
