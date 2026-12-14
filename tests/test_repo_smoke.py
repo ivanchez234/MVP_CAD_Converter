@@ -70,7 +70,9 @@ def test_generator_contract_examples_are_valid_json() -> None:
 
 
 def test_scene_schema_is_valid_json() -> None:
-    schema_path = ROOT / "generator" / "contracts" / "scene" / "v0.1" / "schema" / "scene.schema.json"
+    schema_path = (
+        ROOT / "generator" / "contracts" / "scene" / "v0.1" / "schema" / "scene.schema.json"
+    )
     schema = json.loads(schema_path.read_text(encoding="utf-8"))
     assert isinstance(schema, dict)
     assert schema.get("title") or schema.get("$schema") or schema.get("type")
